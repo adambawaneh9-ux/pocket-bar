@@ -42,7 +42,7 @@ struct ShelfItem: Identifiable, Codable, Equatable {
 
 final class ShelfManager: ObservableObject {
     @Published var items: [ShelfItem] = [] { didSet { save() } }
-    private let key = "PocketBar.shelf"
+    private let key = "MyPocketBar.shelf"
 
     init() {
         if let data = UserDefaults.standard.data(forKey: key),

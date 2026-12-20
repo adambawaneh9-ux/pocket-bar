@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct PocketBarApp: App {
+struct MyPocketBarApp: App {
     @StateObject private var clipboard = ClipboardManager()
     @StateObject private var shelf = ShelfManager()
 

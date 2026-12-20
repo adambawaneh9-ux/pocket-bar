@@ -31,7 +31,7 @@ struct ContentView: View {
             Divider()
 
             HStack {
-                Text("PocketBar").font(.caption).foregroundColor(.secondary)
+                Text("MyPocketBar").font(.caption).foregroundColor(.secondary)
                 Spacer()
                 Button("Quit") { NSApplication.shared.terminate(nil) }
                     .buttonStyle(.borderless)

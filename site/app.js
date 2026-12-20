@@ -17,12 +17,12 @@
     morphCopied: false,
     clips: [
       { id: "c1", text: "https://example.com/article?utm_source=newsletter&utm_medium=email&id=42", pinned: true },
-      { id: "c2", text: "Meeting notes: ship PocketBar 1.0 after the menu bar preview is signed off.", pinned: false },
-      { id: "c3", text: '{"app":"PocketBar","tabs":["Clipboard","Morph","Shelf"]}', pinned: false },
-      { id: "c4", text: "Contact hello@example.com or visit https://pocketbar.app/docs", pinned: false }
+      { id: "c2", text: "Meeting notes: ship MyPocketBar 1.1 after the menu bar preview is signed off.", pinned: false },
+      { id: "c3", text: '{"app":"MyPocketBar","tabs":["Clipboard","Morph","Shelf"]}', pinned: false },
+      { id: "c4", text: "Contact hello@example.com or visit https://mypocketbar.app/docs", pinned: false }
     ],
     shelf: [
-      { id: "s1", kind: "file", title: "PocketBar-notes.pdf", subtitle: "~/Documents", pinned: true },
+      { id: "s1", kind: "file", title: "MyPocketBar-notes.pdf", subtitle: "~/Documents", pinned: true },
       { id: "s2", kind: "url", title: "github.com", subtitle: "https://github.com/adambawaneh9-ux/pocket-bar", pinned: false },
       { id: "s3", kind: "text", title: "Release checklist", subtitle: "86 chars", value: "Release checklist: tag v1.0.0, notarize later, publish the download page.", pinned: false }
     ]

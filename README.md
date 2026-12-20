@@ -1,10 +1,10 @@
-# PocketBar
+# MyPocketBar
 
 <p align="center">
-  <img src="site/assets/pocketbar-icon.png" alt="PocketBar app icon" width="128" height="128">
+  <img src="site/assets/mypocketbar-icon.png" alt="MyPocketBar app icon" width="128" height="128">
 </p>
 
-PocketBar is a lightweight macOS menu bar utility. It keeps a searchable clipboard history, morphs copied text in place, and stashes files, links, and snippets on a temporary shelf — all from a compact popover.
+MyPocketBar is a lightweight macOS menu bar utility. It keeps a searchable clipboard history, morphs copied text in place, and stashes files, links, and snippets on a temporary shelf — all from a compact popover.
 
 **Live website:** [https://adambawaneh9-ux.github.io/pocket-bar/](https://adambawaneh9-ux.github.io/pocket-bar/)
 
@@ -18,18 +18,18 @@ PocketBar is a lightweight macOS menu bar utility. It keeps a searchable clipboa
 
 ## Install
 
-1. Download [`PocketBar-macOS.zip`](https://github.com/adambawaneh9-ux/pocket-bar/releases/latest/download/PocketBar-macOS.zip) from the latest release.
-2. Unzip it and drag `PocketBar.app` into Applications.
-3. The first time you open this unsigned Mac app, right-click `PocketBar.app` and choose **Open**, or allow it once in **System Settings → Privacy & Security**.
+1. Download [`MyPocketBar-macOS.zip`](https://github.com/adambawaneh9-ux/pocket-bar/releases/latest/download/MyPocketBar-macOS.zip) from the latest release.
+2. Unzip it and drag `MyPocketBar.app` into Applications.
+3. The first time you open this unsigned Mac app, right-click `MyPocketBar.app` and choose **Open**, or allow it once in **System Settings → Privacy & Security**.
 
-PocketBar lives in the menu bar. Click the sparkles icon to open Clipboard, Morph, and Shelf.
+MyPocketBar lives in the menu bar. Click the sparkles icon to open Clipboard, Morph, and Shelf.
 
 ## Build from source
 
-Open `PocketBar/PocketBar.xcodeproj` in Xcode, or build from the command line:
+Open `MyPocketBar/MyPocketBar.xcodeproj` in Xcode, or build from the command line:
 
 ```bash
-xcodebuild -project PocketBar/PocketBar.xcodeproj -scheme PocketBar -configuration Release CODE_SIGNING_ALLOWED=NO build
+xcodebuild -project MyPocketBar/MyPocketBar.xcodeproj -scheme MyPocketBar -configuration Release CODE_SIGNING_ALLOWED=NO build
 ```
 
 Requires macOS 13 or later.

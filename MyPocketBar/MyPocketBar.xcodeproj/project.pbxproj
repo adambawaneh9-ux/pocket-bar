@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		DB0000000000000000000009 /* PocketBarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000001 /* PocketBarApp.swift */; };
+		DB0000000000000000000009 /* MyPocketBarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000001 /* MyPocketBarApp.swift */; };
 		DB000000000000000000000A /* MorphEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000002 /* MorphEngine.swift */; };
 		DB000000000000000000000B /* ShelfManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000003 /* ShelfManager.swift */; };
 		DB000000000000000000000C /* ClipboardManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000004 /* ClipboardManager.swift */; };
@@ -19,8 +19,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		DB0000000000000000000014 /* PocketBar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PocketBar.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		DB0000000000000000000001 /* PocketBarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PocketBarApp.swift; sourceTree = "<group>"; };
+		DB0000000000000000000014 /* MyPocketBar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MyPocketBar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DB0000000000000000000001 /* MyPocketBarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyPocketBarApp.swift; sourceTree = "<group>"; };
 		DB0000000000000000000002 /* MorphEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MorphEngine.swift; sourceTree = "<group>"; };
 		DB0000000000000000000003 /* ShelfManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfManager.swift; sourceTree = "<group>"; };
 		DB0000000000000000000004 /* ClipboardManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardManager.swift; sourceTree = "<group>"; };
@@ -46,21 +46,21 @@
 		DB0000000000000000000015 = {
 			isa = PBXGroup;
 			children = (
-				DB0000000000000000000016 /* PocketBar */,
+				DB0000000000000000000016 /* MyPocketBar */,
 				DB0000000000000000000019 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		DB0000000000000000000016 /* PocketBar */ = {
+		DB0000000000000000000016 /* MyPocketBar */ = {
 			isa = PBXGroup;
 			children = (
-				DB0000000000000000000001 /* PocketBarApp.swift */,
+				DB0000000000000000000001 /* MyPocketBarApp.swift */,
 				DB0000000000000000000017 /* Models */,
 				DB0000000000000000000018 /* Views */,
 				DB0000000000000000000011 /* Assets.xcassets */,
 				DB0000000000000000000013 /* Info.plist */,
 			);
-			path = PocketBar;
+			path = MyPocketBar;
 			sourceTree = "<group>";
 		};
 		DB0000000000000000000017 /* Models */ = {
@@ -87,7 +87,7 @@
 		DB0000000000000000000019 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				DB0000000000000000000014 /* PocketBar.app */,
+				DB0000000000000000000014 /* MyPocketBar.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -95,9 +95,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		DB000000000000000000001D /* PocketBar */ = {
+		DB000000000000000000001D /* MyPocketBar */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = DB0000000000000000000022 /* Build configuration list for PBXNativeTarget "PocketBar" */;
+			buildConfigurationList = DB0000000000000000000022 /* Build configuration list for PBXNativeTarget "MyPocketBar" */;
 			buildPhases = (
 				DB000000000000000000001A /* Sources */,
 				DB000000000000000000001B /* Frameworks */,
@@ -107,9 +107,9 @@
 			);
 			dependencies = (
 			);
-			name = PocketBar;
-			productName = PocketBar;
-			productReference = DB0000000000000000000014 /* PocketBar.app */;
+			name = MyPocketBar;
+			productName = MyPocketBar;
+			productReference = DB0000000000000000000014 /* MyPocketBar.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -127,7 +127,7 @@
 					};
 				};
 			};
-			buildConfigurationList = DB000000000000000000001F /* Build configuration list for PBXProject "PocketBar" */;
+			buildConfigurationList = DB000000000000000000001F /* Build configuration list for PBXProject "MyPocketBar" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -140,7 +140,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				DB000000000000000000001D /* PocketBar */,
+				DB000000000000000000001D /* MyPocketBar */,
 			);
 		};
 /* End PBXProject section */
@@ -161,7 +161,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				DB0000000000000000000009 /* PocketBarApp.swift in Sources */,
+				DB0000000000000000000009 /* MyPocketBarApp.swift in Sources */,
 				DB000000000000000000000A /* MorphEngine.swift in Sources */,
 				DB000000000000000000000B /* ShelfManager.swift in Sources */,
 				DB000000000000000000000C /* ClipboardManager.swift in Sources */,
@@ -224,17 +224,17 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = PocketBar/Info.plist;
+				INFOPLIST_FILE = MyPocketBar/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.adambawaneh.PocketBar;
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.adambawaneh.MyPocketBar;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -248,17 +248,17 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = PocketBar/Info.plist;
+				INFOPLIST_FILE = MyPocketBar/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.adambawaneh.PocketBar;
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.adambawaneh.MyPocketBar;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -268,7 +268,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		DB000000000000000000001F /* Build configuration list for PBXProject "PocketBar" */ = {
+		DB000000000000000000001F /* Build configuration list for PBXProject "MyPocketBar" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				DB0000000000000000000020 /* Debug */,
@@ -277,7 +277,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		DB0000000000000000000022 /* Build configuration list for PBXNativeTarget "PocketBar" */ = {
+		DB0000000000000000000022 /* Build configuration list for PBXNativeTarget "MyPocketBar" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				DB0000000000000000000023 /* Debug */,
