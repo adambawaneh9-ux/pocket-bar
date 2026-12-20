@@ -19,8 +19,8 @@ final class ClipboardManager: ObservableObject {
 
     private var lastChange: Int
     private var timer: Timer?
-    private let key = "PocketBar.clips"
-    private let autoCleanKey = "PocketBar.autoCleanTrackingURLs"
+    private let key = "MyPocketBar.clips"
+    private let autoCleanKey = "MyPocketBar.autoCleanTrackingURLs"
     private let maxItems = 50
 
     init() {

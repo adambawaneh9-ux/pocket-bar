@@ -25,6 +25,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Package MyPocketBar.zip
+        run: |
+          mkdir -p site/downloads
+          zip -r site/downloads/MyPocketBar.zip MyPocketBar
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with: { enablement: true }

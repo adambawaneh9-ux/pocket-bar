@@ -7,7 +7,8 @@ on:
     tags:
       - "v*"
     paths:
-      - "PocketBar/**"
+      - "MyPocketBar/**"
+      - "site/downloads/**"
       - ".github/workflows/release.yml"
   workflow_dispatch:
 
@@ -21,18 +22,24 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build PocketBar.app
+      - name: Build MyPocketBar.app
         run: |
           xcodebuild \
-            -project PocketBar/PocketBar.xcodeproj \
-            -scheme PocketBar \
+            -project MyPocketBar/MyPocketBar.xcodeproj \
+            -scheme MyPocketBar \
             -configuration Release \
             CODE_SIGNING_ALLOWED=NO \
             CONFIGURATION_BUILD_DIR="$PWD/build_out" \
             build
 
-      - name: Package PocketBar-macOS.zip
-        run: ditto -c -k --sequesterRsrc --keepParent build_out/PocketBar.app PocketBar-macOS.zip
+      - name: Package MyPocketBar-macOS.zip
+        run: ditto -c -k --sequesterRsrc --keepParent build_out/MyPocketBar.app MyPocketBar-macOS.zip
+
+      - name: Package MyPocketBar.zip
+        run: |
+          mkdir -p site/downloads
+          ditto -c -k --sequesterRsrc --keepParent MyPocketBar site/downloads/MyPocketBar.zip
+          cp site/downloads/MyPocketBar.zip MyPocketBar.zip
 
       - name: Create or update GitHub Release
         env:
@@ -41,22 +48,22 @@ jobs:
           if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
             TAG="${GITHUB_REF_NAME}"
           else
-            TAG="v1.0.0"
+            TAG="v1.1.0"
           fi
 
-          NOTES="PocketBar for macOS.
+          NOTES="MyPocketBar for macOS.
 
-          Download PocketBar-macOS.zip, unzip it, and drag PocketBar.app into Applications.
-          The first time you open this unsigned app, right-click PocketBar.app and choose Open, or allow it once in System Settings → Privacy & Security.
+          Download MyPocketBar-macOS.zip, unzip it, and drag MyPocketBar.app into Applications.
+          The first time you open this unsigned app, right-click MyPocketBar.app and choose Open, or allow it once in System Settings → Privacy & Security.
 
-          PocketBar.zip is the Xcode project source."
+          MyPocketBar.zip is the Xcode project source."
 
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" PocketBar-macOS.zip site/downloads/PocketBar.zip --clobber
-            gh release edit "$TAG" --latest --title "PocketBar ${TAG}" --notes "$NOTES"
+            gh release upload "$TAG" MyPocketBar-macOS.zip MyPocketBar.zip --clobber
+            gh release edit "$TAG" --latest --title "MyPocketBar ${TAG}" --notes "$NOTES"
           else
-            gh release create "$TAG" PocketBar-macOS.zip site/downloads/PocketBar.zip \
+            gh release create "$TAG" MyPocketBar-macOS.zip MyPocketBar.zip \
               --latest \
-              --title "PocketBar ${TAG}" \
+              --title "MyPocketBar ${TAG}" \
               --notes "$NOTES"
           fi

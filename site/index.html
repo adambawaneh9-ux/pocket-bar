@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PocketBar — Clipboard, Morph, and Shelf in your menu bar</title>
-  <meta name="description" content="PocketBar is a macOS menu bar utility for clipboard history, text morphing, and a temporary shelf.">
-  <link rel="icon" href="./assets/pocketbar-icon.png">
+  <title>MyPocketBar — Clipboard, Morph, and Shelf in your menu bar</title>
+  <meta name="description" content="MyPocketBar is a macOS menu bar utility for clipboard history, text morphing, and a temporary shelf.">
+  <link rel="icon" href="./assets/mypocketbar-icon.png">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="./">
-      <img src="./assets/pocketbar-icon.png" alt="" width="28" height="28">
-      <span>PocketBar</span>
+      <img src="./assets/mypocketbar-icon.png" alt="" width="28" height="28">
+      <span>MyPocketBar</span>
     </a>
     <nav>
       <a href="#preview">Preview</a>
@@ -24,14 +24,14 @@
 
   <main>
     <section class="hero">
-      <img class="hero-icon" src="./assets/pocketbar-icon.png" alt="PocketBar app icon" width="96" height="96">
-      <h1>PocketBar</h1>
+      <img class="hero-icon" src="./assets/mypocketbar-icon.png" alt="MyPocketBar app icon" width="96" height="96">
+      <h1>MyPocketBar</h1>
       <p class="lede">Clipboard history, text morphing, and a temporary shelf — right from your Mac menu bar.</p>
       <div class="cta-row">
-        <a class="btn-primary" id="download-macos" href="https://github.com/adambawaneh9-ux/pocket-bar/releases/latest/download/PocketBar-macOS.zip">Download for macOS</a>
+        <a class="btn-primary" id="download-macos" href="https://github.com/adambawaneh9-ux/pocket-bar/releases/latest/download/MyPocketBar-macOS.zip">Download for macOS</a>
       </div>
       <p class="cta-secondary">
-        <a href="./downloads/PocketBar.zip">Download Xcode Project (.zip)</a>
+        <a href="./downloads/MyPocketBar.zip">Download Xcode Project (.zip)</a>
         <span aria-hidden="true">·</span>
         <a href="https://github.com/adambawaneh9-ux/pocket-bar/releases">View Releases on GitHub</a>
       </p>
@@ -41,7 +41,7 @@
     <section class="preview-section" id="preview">
       <div class="section-copy">
         <h2>Try the real layout</h2>
-        <p>This preview matches the PocketBar popover: tabs at the top, tools in the middle, and PocketBar / Quit in the footer. Click the sparkles icon in the menu bar to open or close it.</p>
+        <p>This preview matches the MyPocketBar popover: tabs at the top, tools in the middle, and MyPocketBar / Quit in the footer. Click the sparkles icon in the menu bar to open or close it.</p>
       </div>
 
       <div class="mac-stage" id="mac-stage">
@@ -59,7 +59,7 @@
             <span>Help</span>
           </div>
           <div class="menu-right">
-            <button type="button" class="menubar-extra" id="menubar-extra" aria-expanded="true" aria-controls="popover" title="PocketBar">
+            <button type="button" class="menubar-extra" id="menubar-extra" aria-expanded="true" aria-controls="popover" title="MyPocketBar">
               <svg class="sparkles" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
                 <path fill="currentColor" d="M9.2 3.2c.3 2.6 1.7 4.4 4.3 5.1-2.6.7-4 2.5-4.3 5.1-.3-2.6-1.7-4.4-4.3-5.1 2.6-.7 4-2.5 4.3-5.1zm8.1 1.6c.2 1.5 1 2.5 2.5 2.9-1.5.4-2.3 1.4-2.5 2.9-.2-1.5-1-2.5-2.5-2.9 1.5-.4 2.3-1.4 2.5-2.9zM16.6 14.4c.2 1.2.8 2 2 2.3-1.2.3-1.8 1.1-2 2.3-.2-1.2-.8-2-2-2.3 1.2-.3 1.8-1.1 2-2.3z"/>
               </svg>
@@ -71,8 +71,8 @@
         </div>
 
         <div class="desktop">
-          <div class="popover" id="popover" role="dialog" aria-label="PocketBar">
-            <div class="segmented" role="tablist" aria-label="PocketBar tabs">
+          <div class="popover" id="popover" role="dialog" aria-label="MyPocketBar">
+            <div class="segmented" role="tablist" aria-label="MyPocketBar tabs">
               <button type="button" class="seg active" role="tab" id="tab-clipboard" aria-selected="true" data-tab="clipboard">Clipboard</button>
               <button type="button" class="seg" role="tab" id="tab-morph" aria-selected="false" data-tab="morph">Morph</button>
               <button type="button" class="seg" role="tab" id="tab-shelf" aria-selected="false" data-tab="shelf">Shelf</button>
@@ -136,7 +136,7 @@
 
             <div class="hairline"></div>
             <div class="popover-footer">
-              <span>PocketBar</span>
+              <span>MyPocketBar</span>
               <button type="button" class="text-btn" id="quit-btn">Quit</button>
             </div>
           </div>
@@ -147,7 +147,7 @@
     <section class="features" id="features">
       <article>
         <h2>Clipboard</h2>
-        <p>PocketBar remembers what you copy. Search the history, pin the clips you reuse, and click a row to copy it again. A green Copied! mark confirms the pasteboard update.</p>
+        <p>MyPocketBar remembers what you copy. Search the history, pin the clips you reuse, and click a row to copy it again. A green Copied! mark confirms the pasteboard update.</p>
       </article>
       <article>
         <h2>Morph</h2>
@@ -162,17 +162,17 @@
     <section class="install" id="install">
       <h2>Install</h2>
       <ol>
-        <li>Unzip <code>PocketBar-macOS.zip</code> and drag <code>PocketBar.app</code> into Applications.</li>
+        <li>Unzip <code>MyPocketBar-macOS.zip</code> and drag <code>MyPocketBar.app</code> into Applications.</li>
         <li>First time opening an unsigned Mac app, right-click → Open or allow once in System Settings → Privacy &amp; Security.</li>
       </ol>
       <div class="cta-row">
-        <a class="btn-primary" href="https://github.com/adambawaneh9-ux/pocket-bar/releases/latest/download/PocketBar-macOS.zip">Download for macOS</a>
+        <a class="btn-primary" href="https://github.com/adambawaneh9-ux/pocket-bar/releases/latest/download/MyPocketBar-macOS.zip">Download for macOS</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>PocketBar · Copyright © 2026 Adam Bawaneh</p>
+    <p>MyPocketBar · Copyright © 2026 Adam Bawaneh</p>
     <p>
       <a href="https://github.com/adambawaneh9-ux/pocket-bar">Source</a>
       ·
