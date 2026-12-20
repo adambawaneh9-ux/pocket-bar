@@ -23,7 +23,7 @@
     ],
     shelf: [
       { id: "s1", kind: "file", title: "MyPocketBar-notes.pdf", subtitle: "~/Documents", pinned: true },
-      { id: "s2", kind: "url", title: "github.com", subtitle: "https://github.com/adambawaneh9-ux/pocket-bar", pinned: false },
+      { id: "s2", kind: "url", title: "github.com", subtitle: "https://github.com/mypocketbar/mypocketbar", pinned: false },
       { id: "s3", kind: "text", title: "Release checklist", subtitle: "86 chars", value: "Release checklist: tag v1.0.0, notarize later, publish the download page.", pinned: false }
     ]
   };

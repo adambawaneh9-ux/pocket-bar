@@ -32,8 +32,27 @@ jobs:
             CONFIGURATION_BUILD_DIR="$PWD/build_out" \
             build
 
-      - name: Package MyPocketBar-macOS.zip
-        run: ditto -c -k --sequesterRsrc --keepParent build_out/MyPocketBar.app MyPocketBar-macOS.zip
+          APP_PATH="$PWD/build_out/MyPocketBar.app"
+          test -d "$APP_PATH"
+          test -f "$APP_PATH/Contents/Resources/AppIcon.icns"
+          test -f "$APP_PATH/Contents/Resources/Assets.car"
+          lipo -info "$APP_PATH/Contents/MacOS/MyPocketBar"
+
+      - name: Ad-hoc sign MyPocketBar.app
+        run: |
+          APP_PATH="$PWD/build_out/MyPocketBar.app"
+          codesign --force --deep --sign - "$APP_PATH"
+          codesign --verify --deep --strict --verbose=2 "$APP_PATH"
+
+      - name: Package MyPocketBar.dmg
+        run: |
+          APP_PATH="$PWD/build_out/MyPocketBar.app"
+          STAGING="$PWD/dmg_staging"
+          rm -rf "$STAGING"
+          mkdir -p "$STAGING"
+          ditto "$APP_PATH" "$STAGING/MyPocketBar.app"
+          ln -s /Applications "$STAGING/Applications"
+          hdiutil create -volname "MyPocketBar" -srcfolder "$STAGING" -ov -format UDZO MyPocketBar.dmg
 
       - name: Package MyPocketBar.zip
         run: |
@@ -48,21 +67,21 @@ jobs:
           if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
             TAG="${GITHUB_REF_NAME}"
           else
-            TAG="v1.1.0"
+            TAG="v1.2.0"
           fi
 
           NOTES="MyPocketBar for macOS.
 
-          Download MyPocketBar-macOS.zip, unzip it, and drag MyPocketBar.app into Applications.
-          The first time you open this unsigned app, right-click MyPocketBar.app and choose Open, or allow it once in System Settings → Privacy & Security.
+          Download MyPocketBar.dmg, open it, and drag MyPocketBar.app into Applications.
+          On first launch, right-click MyPocketBar.app and choose Open, or allow it in System Settings → Privacy & Security.
 
           MyPocketBar.zip is the Xcode project source."
 
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" MyPocketBar-macOS.zip MyPocketBar.zip --clobber
+            gh release upload "$TAG" MyPocketBar.dmg MyPocketBar.zip --clobber
             gh release edit "$TAG" --latest --title "MyPocketBar ${TAG}" --notes "$NOTES"
           else
-            gh release create "$TAG" MyPocketBar-macOS.zip MyPocketBar.zip \
+            gh release create "$TAG" MyPocketBar.dmg MyPocketBar.zip \
               --latest \
               --title "MyPocketBar ${TAG}" \
               --notes "$NOTES"
