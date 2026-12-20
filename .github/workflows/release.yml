@@ -1,0 +1,62 @@
+name: Release macOS App
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+    paths:
+      - "PocketBar/**"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build PocketBar.app
+        run: |
+          xcodebuild \
+            -project PocketBar/PocketBar.xcodeproj \
+            -scheme PocketBar \
+            -configuration Release \
+            CODE_SIGNING_ALLOWED=NO \
+            CONFIGURATION_BUILD_DIR="$PWD/build_out" \
+            build
+
+      - name: Package PocketBar-macOS.zip
+        run: ditto -c -k --sequesterRsrc --keepParent build_out/PocketBar.app PocketBar-macOS.zip
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+          else
+            TAG="v1.0.0"
+          fi
+
+          NOTES="PocketBar for macOS.
+
+          Download PocketBar-macOS.zip, unzip it, and drag PocketBar.app into Applications.
+          The first time you open this unsigned app, right-click PocketBar.app and choose Open, or allow it once in System Settings → Privacy & Security.
+
+          PocketBar.zip is the Xcode project source."
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" PocketBar-macOS.zip site/downloads/PocketBar.zip --clobber
+            gh release edit "$TAG" --latest --title "PocketBar ${TAG}" --notes "$NOTES"
+          else
+            gh release create "$TAG" PocketBar-macOS.zip site/downloads/PocketBar.zip \
+              --latest \
+              --title "PocketBar ${TAG}" \
+              --notes "$NOTES"
+          fi
