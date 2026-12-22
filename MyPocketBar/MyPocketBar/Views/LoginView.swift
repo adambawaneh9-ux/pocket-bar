@@ -7,6 +7,12 @@ struct LoginView: View {
     @State private var code = ""
     @State private var awaitingCode = false
     @State private var localError: String?
+    @FocusState private var focusedField: Field?
+
+    private enum Field {
+        case email
+        case code
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -17,10 +23,10 @@ struct LoginView: View {
                 .foregroundColor(.accentColor)
                 .padding(.bottom, 10)
 
-            Text("Sign in to MyPocketBar")
+            Text(awaitingCode ? "Check your email" : "Sign in to MyPocketBar")
                 .font(.headline)
 
-            Text("Use an email verification code or continue with Google. All 12 tools stay free after you sign in.")
+            Text(subtitle)
                 .font(.caption)
                 .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
@@ -41,30 +47,31 @@ struct LoginView: View {
                         .foregroundColor(.red)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-
-                divider
-
-                Button {
-                    Task { await continueWithGoogle() }
-                } label: {
-                    HStack(spacing: 8) {
-                        if auth.isBusy && !awaitingCode {
-                            ProgressView().controlSize(.small)
-                        }
-                        Text("Continue with Google")
-                            .font(.system(size: 13, weight: .medium))
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 7)
-                }
-                .buttonStyle(.bordered)
-                .disabled(auth.isBusy)
             }
             .padding(.horizontal, 20)
 
             Spacer(minLength: 12)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .onAppear {
+            focusedField = awaitingCode ? .code : .email
+        }
+        .onChange(of: awaitingCode) { waiting in
+            DispatchQueue.main.async {
+                focusedField = waiting ? .code : .email
+            }
+        }
+    }
+
+    private var subtitle: String {
+        if awaitingCode {
+            return "Enter the 6-digit code we sent to \(displayEmail)"
+        }
+        return "Enter your email to get a verification code"
+    }
+
+    private var displayEmail: String {
+        email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
     }
 
     private var emailStep: some View {
@@ -75,6 +82,7 @@ struct LoginView: View {
             TextField("you@example.com", text: $email)
                 .textFieldStyle(.roundedBorder)
                 .disableAutocorrection(true)
+                .focused($focusedField, equals: .email)
                 .onSubmit { Task { await sendCode() } }
 
             Button {
@@ -82,7 +90,7 @@ struct LoginView: View {
             } label: {
                 HStack {
                     if auth.isBusy { ProgressView().controlSize(.small) }
-                    Text(auth.isBusy ? "Sending…" : "Send Verification Code")
+                    Text(auth.isBusy ? "Sending…" : "Continue")
                         .font(.system(size: 13, weight: .semibold))
                 }
                 .frame(maxWidth: .infinity)
@@ -95,14 +103,11 @@ struct LoginView: View {
 
     private var codeStep: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Enter the 6-digit code sent to \(email)")
-                .font(.caption)
-                .foregroundColor(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-
             TextField("123456", text: $code)
                 .textFieldStyle(.roundedBorder)
-                .font(.system(size: 16, weight: .medium, design: .monospaced))
+                .font(.system(size: 18, weight: .medium, design: .monospaced))
+                .multilineTextAlignment(.center)
+                .focused($focusedField, equals: .code)
                 .onChange(of: code) { newValue in
                     let digits = newValue.filter(\.isNumber)
                     code = String(digits.prefix(6))
@@ -133,7 +138,7 @@ struct LoginView: View {
 
                 Spacer()
 
-                Button("Use different email") {
+                Button("Change email") {
                     awaitingCode = false
                     code = ""
                     localError = nil
@@ -144,17 +149,6 @@ struct LoginView: View {
                 .disabled(auth.isBusy)
             }
         }
-    }
-
-    private var divider: some View {
-        HStack {
-            Rectangle().fill(Color.secondary.opacity(0.25)).frame(height: 1)
-            Text("or")
-                .font(.caption2)
-                .foregroundColor(.secondary)
-            Rectangle().fill(Color.secondary.opacity(0.25)).frame(height: 1)
-        }
-        .padding(.vertical, 4)
     }
 
     private func sendCode(resend: Bool = false) async {
@@ -172,15 +166,6 @@ struct LoginView: View {
         localError = nil
         do {
             try await auth.verifyEmailCode(email: email, code: code)
-        } catch {
-            localError = error.localizedDescription
-        }
-    }
-
-    private func continueWithGoogle() async {
-        localError = nil
-        do {
-            try await auth.signInWithGoogle()
         } catch {
             localError = error.localizedDescription
         }

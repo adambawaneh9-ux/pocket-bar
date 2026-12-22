@@ -9,9 +9,7 @@ final class AuthSessionStore: ObservableObject {
     @Published var errorMessage: String?
 
     private let client = SupabaseAuthClient.shared
-    private let google = GoogleSignInCoordinator()
     private var refreshTask: Task<Void, Never>?
-    private var pendingGoogleVerifier: String?
 
     var isSignedIn: Bool { session != nil }
     var email: String { session?.email ?? "" }
@@ -95,24 +93,6 @@ final class AuthSessionStore: ObservableObject {
         scheduleRefresh()
     }
 
-    func signInWithGoogle() async throws {
-        isBusy = true
-        errorMessage = nil
-        defer { isBusy = false }
-
-        let googleEnabled = try await client.isGoogleEnabled()
-        guard googleEnabled else {
-            throw AuthClientError.googleDisabled
-        }
-
-        let pkce = PKCE.make()
-        pendingGoogleVerifier = pkce.verifier
-        defer { pendingGoogleVerifier = nil }
-        let url = client.googleAuthorizeURL(codeChallenge: pkce.challenge)
-        let callback = try await google.signIn(authorizeURL: url)
-        try await completeGoogleSession(from: callback, codeVerifier: pkce.verifier)
-    }
-
     func signOut() async {
         isBusy = true
         defer { isBusy = false }
@@ -124,29 +104,6 @@ final class AuthSessionStore: ObservableObject {
         KeychainStore.clearSession()
         session = nil
         errorMessage = nil
-    }
-
-    func handleOpenURL(_ url: URL) {
-        guard url.scheme == SupabaseConfig.callbackScheme else { return }
-        guard session == nil, let verifier = pendingGoogleVerifier else { return }
-        Task {
-            do {
-                try await completeGoogleSession(from: url, codeVerifier: verifier)
-            } catch {
-                errorMessage = error.localizedDescription
-            }
-        }
-    }
-
-    private func completeGoogleSession(from callback: URL, codeVerifier: String) async throws {
-        var next = try await client.session(fromCallback: callback, codeVerifier: codeVerifier)
-        if next.email.isEmpty {
-            let user = try await client.fetchUser(accessToken: next.accessToken)
-            next.email = user.email ?? ""
-        }
-        try persist(next)
-        session = next
-        scheduleRefresh()
     }
 
     private func validatedSession(_ current: AuthSession) async throws -> AuthSession {

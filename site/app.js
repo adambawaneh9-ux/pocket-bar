@@ -39,14 +39,14 @@
     morphCopied: false,
     clips: [
       { id: "c1", text: "https://example.com/article?utm_source=newsletter&utm_medium=email&id=42", pinned: true },
-      { id: "c2", text: "Meeting notes: ship MyPocketBar 2.1.0 after Account Sign-In, Settings, and the 12 tools are signed off.", pinned: false },
-      { id: "c3", text: '{"app":"MyPocketBar","version":"2.1.0","tabs":["Clipboard","Morph","Shelf"]}', pinned: false },
+      { id: "c2", text: "Meeting notes: ship MyPocketBar 2.0.0 after Email Sign-In, Settings, and the 12 tools are signed off.", pinned: false },
+      { id: "c3", text: '{"app":"MyPocketBar","version":"2.0.0","tabs":["Clipboard","Morph","Shelf"]}', pinned: false },
       { id: "c4", text: "Contact hello@example.com or visit https://mypocketbar.app/docs", pinned: false }
     ],
     shelf: [
       { id: "s1", kind: "file", title: "MyPocketBar-notes.pdf", subtitle: "~/Documents", pinned: true },
       { id: "s2", kind: "url", title: "github.com", subtitle: "https://github.com/mypocketbar/mypocketbar", pinned: false },
-      { id: "s3", kind: "text", title: "Release checklist", subtitle: "86 chars", value: "Release checklist: tag v2.1.0, notarize later, publish the download page.", pinned: false }
+      { id: "s3", kind: "text", title: "Release checklist", subtitle: "86 chars", value: "Release checklist: tag v2.0.0, notarize later, publish the download page.", pinned: false }
     ]
   };
 
@@ -506,7 +506,12 @@
     $("login-email-step").hidden = state.awaitingCode;
     $("login-code-step").hidden = !state.awaitingCode;
     if (state.awaitingCode) {
-      $("login-code-hint").textContent = `Enter the 6-digit code sent to ${state.email}`;
+      $("login-title").textContent = "Check your email";
+      $("login-subtitle").textContent = `Enter the 6-digit code we sent to ${state.email}`;
+      $("login-code").focus();
+    } else {
+      $("login-title").textContent = "Sign in to MyPocketBar";
+      $("login-subtitle").textContent = "Enter your email to get a verification code";
     }
   }
 
@@ -717,8 +722,11 @@
     }
     setSignedIn(true, state.email);
   });
-  $("login-google").addEventListener("click", () => {
-    setSignedIn(true, "google.user@example.com");
+  $("login-email").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") $("login-send").click();
+  });
+  $("login-code").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") $("login-verify").click();
   });
   $("sign-out").addEventListener("click", () => setSignedIn(false));
 
