@@ -134,6 +134,8 @@ struct LoginView: View {
                 }
                 .buttonStyle(.borderless)
                 .font(.caption)
+                .padding(4)
+                .contentShape(Rectangle())
                 .disabled(auth.isBusy)
 
                 Spacer()
@@ -146,6 +148,8 @@ struct LoginView: View {
                 }
                 .buttonStyle(.borderless)
                 .font(.caption)
+                .padding(4)
+                .contentShape(Rectangle())
                 .disabled(auth.isBusy)
             }
         }

@@ -21,6 +21,8 @@ struct FocusPulseView: View {
                 Button("Custom") { focus.applyCustom() }
                     .buttonStyle(.borderless)
                     .font(.caption)
+                    .padding(4)
+                    .contentShape(Rectangle())
             }
 
             VStack(spacing: 4) {
@@ -76,8 +78,16 @@ struct FocusPulseView: View {
                                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
                                         if copiedID == thought.id { copiedID = nil }
                                     }
-                                } label: { Image(systemName: "doc.on.doc") }
-                                Button { focus.remove(thought) } label: { Image(systemName: "xmark.circle") }
+                                } label: {
+                                    Image(systemName: "doc.on.doc")
+                                        .padding(4)
+                                        .contentShape(Rectangle())
+                                }
+                                Button { focus.remove(thought) } label: {
+                                    Image(systemName: "xmark.circle")
+                                        .padding(4)
+                                        .contentShape(Rectangle())
+                                }
                             }
                             .buttonStyle(.borderless)
                             .padding(8)
@@ -91,6 +101,8 @@ struct FocusPulseView: View {
                     Spacer()
                     Button("Clear") { focus.clearParked() }
                         .buttonStyle(.borderless).font(.caption)
+                        .padding(4)
+                        .contentShape(Rectangle())
                 }
             }
         }

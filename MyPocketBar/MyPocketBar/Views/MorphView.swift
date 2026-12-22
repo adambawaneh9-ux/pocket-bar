@@ -17,6 +17,8 @@ struct MorphView: View {
                 Spacer()
                 Button { clipboard.refreshCurrent() } label: { Label("Refresh", systemImage: "arrow.clockwise") }
                     .buttonStyle(.borderless).font(.caption)
+                    .padding(4)
+                    .contentShape(Rectangle())
             }
             card {
                 if current.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
@@ -53,7 +55,11 @@ struct MorphView: View {
                     if showCopied { Text("Copied!").font(.caption2).foregroundColor(.green) }
                     Spacer()
                     if previous != nil {
-                        Button("Undo") { undo() }.buttonStyle(.borderless).font(.caption)
+                        Button("Undo") { undo() }
+                            .buttonStyle(.borderless)
+                            .font(.caption)
+                            .padding(4)
+                            .contentShape(Rectangle())
                     }
                 }
                 if let out = r.output {

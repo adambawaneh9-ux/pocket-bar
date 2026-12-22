@@ -44,6 +44,8 @@ struct TextDiffView: View {
                 }
                 .buttonStyle(.borderless)
                 .font(.caption)
+                .padding(4)
+                .contentShape(Rectangle())
             }
             TextEditor(text: text)
                 .font(.system(size: 11, design: .monospaced))

@@ -18,8 +18,12 @@ struct MeetingClockView: View {
                 Spacer()
                 Button(showCities ? "Done" : "Cities") { showCities.toggle() }
                     .buttonStyle(.borderless).font(.caption)
+                    .padding(4)
+                    .contentShape(Rectangle())
                 Button(copied ? "Copied!" : "Copy Times") { copyTimes() }
                     .buttonStyle(.borderless).font(.caption)
+                    .padding(4)
+                    .contentShape(Rectangle())
             }
 
             Slider(value: $clock.offsetHours, in: -12...12, step: 0.5)

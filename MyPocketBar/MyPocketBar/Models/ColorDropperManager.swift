@@ -68,6 +68,7 @@ final class ColorDropperManager: ObservableObject {
     @Published var isSampling = false
 
     private let key = "MyPocketBar.colorHistory"
+    private var activeSampler: NSColorSampler?
 
     init() {
         if let data = UserDefaults.standard.data(forKey: key),
@@ -94,18 +95,32 @@ final class ColorDropperManager: ObservableObject {
     }
 
     func sample() {
-        isSampling = true
-        NSApp.activate(ignoringOtherApps: true)
-        NSColorSampler().show { [weak self] color in
-            DispatchQueue.main.async {
-                guard let self else { return }
-                self.isSampling = false
-                guard let color else { return }
-                let converted = color.usingColorSpace(.sRGB) ?? color.usingColorSpace(.genericRGB) ?? color
-                var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
-                converted.getRed(&r, green: &g, blue: &b, alpha: &a)
-                self.add(SampledColor(red: Double(r), green: Double(g), blue: Double(b)))
+        let beginSampling = { [weak self] in
+            guard let self else { return }
+            guard !self.isSampling else { return }
+            self.isSampling = true
+            NSApp.activate(ignoringOtherApps: true)
+
+            let sampler = NSColorSampler()
+            self.activeSampler = sampler
+            sampler.show { [weak self] color in
+                DispatchQueue.main.async {
+                    guard let self else { return }
+                    self.activeSampler = nil
+                    self.isSampling = false
+                    guard let color else { return }
+                    let converted = color.usingColorSpace(.sRGB) ?? color.usingColorSpace(.genericRGB) ?? color
+                    var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+                    converted.getRed(&r, green: &g, blue: &b, alpha: &a)
+                    self.add(SampledColor(red: Double(r), green: Double(g), blue: Double(b)))
+                }
             }
+        }
+
+        if Thread.isMainThread {
+            beginSampling()
+        } else {
+            DispatchQueue.main.async(execute: beginSampling)
         }
     }
 

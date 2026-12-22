@@ -46,6 +46,8 @@ struct AwakePulseView: View {
                 }
                 .buttonStyle(.borderless)
                 .font(.caption)
+                .padding(4)
+                .contentShape(Rectangle())
                 .disabled(awake.pulse.localIP == "—")
             }
 

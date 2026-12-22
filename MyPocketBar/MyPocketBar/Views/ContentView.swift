@@ -1,4 +1,5 @@
 import SwiftUI
+import AppKit
 
 struct ContentView: View {
     @EnvironmentObject var slots: ToolSlotsStore
@@ -28,6 +29,8 @@ struct ContentView: View {
                         Image(systemName: "gearshape")
                             .font(.caption)
                             .foregroundColor(showSettings ? .primary : .secondary)
+                            .padding(4)
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.borderless)
                     .help("Settings")
@@ -37,11 +40,16 @@ struct ContentView: View {
                     .font(.caption)
                     .foregroundColor(.secondary)
                     .keyboardShortcut("q")
+                    .padding(4)
+                    .contentShape(Rectangle())
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
         }
         .frame(width: 360, height: 460)
+        .onAppear {
+            NSApp.activate(ignoringOtherApps: true)
+        }
         .onChange(of: slots.slots) { _ in
             if selectedSlot > 2 { selectedSlot = 0 }
         }
@@ -72,6 +80,8 @@ struct ContentView: View {
                     Button("Done") { showSettings = false }
                         .buttonStyle(.borderless)
                         .font(.caption)
+                        .padding(4)
+                        .contentShape(Rectangle())
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 10)
