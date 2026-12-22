@@ -14,6 +14,8 @@ struct ColorDropperView: View {
                 Button("Clear") { dropper.clear() }
                     .buttonStyle(.borderless)
                     .font(.caption)
+                    .padding(4)
+                    .contentShape(Rectangle())
                     .disabled(dropper.history.isEmpty)
             }
 
@@ -69,6 +71,8 @@ struct ColorDropperView: View {
                                 .fill(Color(nsColor: color.nsColor))
                                 .frame(width: 22, height: 22)
                                 .overlay(RoundedRectangle(cornerRadius: 4).stroke(Color.secondary.opacity(0.3), lineWidth: 1))
+                                .padding(4)
+                                .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
                         .help(color.hex)

@@ -38,12 +38,13 @@ struct CopyChip: View {
                     .font(.caption2)
                     .foregroundColor(copied ? .green : .secondary)
             }
+            .padding(8)
+            .background(Color.secondary.opacity(0.08))
+            .cornerRadius(6)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(value.isEmpty)
-        .padding(8)
-        .background(Color.secondary.opacity(0.08))
-        .cornerRadius(6)
     }
 }
 

@@ -35,6 +35,8 @@ struct ShelfView: View {
                 Spacer()
                 Button("Clear Unpinned") { shelf.clearUnpinned() }
                     .buttonStyle(.borderless).font(.caption)
+                    .padding(4)
+                    .contentShape(Rectangle())
             }
         }
         .padding(12)
@@ -87,14 +89,29 @@ struct ShelfView: View {
                 shelf.copy(item)
                 copiedID = item.id
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { if copiedID == item.id { copiedID = nil } }
-            } label: { Image(systemName: "doc.on.doc") }.help("Copy")
+            } label: {
+                Image(systemName: "doc.on.doc")
+                    .padding(4)
+                    .contentShape(Rectangle())
+            }.help("Copy")
             if item.kind == .file {
-                Button { shelf.reveal(item) } label: { Image(systemName: "folder") }.help("Reveal in Finder")
+                Button { shelf.reveal(item) } label: {
+                    Image(systemName: "folder")
+                        .padding(4)
+                        .contentShape(Rectangle())
+                }.help("Reveal in Finder")
             }
             Button { shelf.togglePin(item) } label: {
-                Image(systemName: item.pinned ? "pin.fill" : "pin").foregroundColor(item.pinned ? .orange : .secondary)
+                Image(systemName: item.pinned ? "pin.fill" : "pin")
+                    .foregroundColor(item.pinned ? .orange : .secondary)
+                    .padding(4)
+                    .contentShape(Rectangle())
             }.help(item.pinned ? "Unpin" : "Pin")
-            Button { shelf.remove(item) } label: { Image(systemName: "xmark.circle") }.help("Remove")
+            Button { shelf.remove(item) } label: {
+                Image(systemName: "xmark.circle")
+                    .padding(4)
+                    .contentShape(Rectangle())
+            }.help("Remove")
         }
         .buttonStyle(.borderless)
         .padding(8)

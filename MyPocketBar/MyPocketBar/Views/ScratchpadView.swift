@@ -31,15 +31,21 @@ struct ScratchpadView: View {
                 Spacer()
                 Button("Bullets") { pad.formatBullets() }
                     .buttonStyle(.borderless).font(.caption)
+                    .padding(4)
+                    .contentShape(Rectangle())
                 Button(copied ? "Copied!" : "Copy All") {
                     clipboard.setClipboard(pad.text)
                     copied = true
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { copied = false }
                 }
                 .buttonStyle(.borderless).font(.caption)
+                .padding(4)
+                .contentShape(Rectangle())
                 .disabled(pad.text.isEmpty)
                 Button("Clear") { pad.clear() }
                     .buttonStyle(.borderless).font(.caption)
+                    .padding(4)
+                    .contentShape(Rectangle())
             }
         }
         .padding(12)

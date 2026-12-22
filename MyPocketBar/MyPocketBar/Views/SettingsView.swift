@@ -39,6 +39,8 @@ struct SettingsView: View {
             }
             .buttonStyle(.borderless)
             .font(.caption)
+            .padding(4)
+            .contentShape(Rectangle())
         }
         .padding(12)
     }
@@ -90,6 +92,8 @@ struct SettingsView: View {
                     .stroke(selected ? Color.accentColor.opacity(0.7) : Color.clear, lineWidth: 1)
             )
             .cornerRadius(6)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }
@@ -129,6 +133,8 @@ struct SettingsView: View {
             .padding(8)
             .background(Color.secondary.opacity(isCurrent ? 0.14 : 0.07))
             .cornerRadius(6)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }

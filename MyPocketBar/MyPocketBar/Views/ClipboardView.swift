@@ -45,6 +45,8 @@ struct ClipboardView: View {
                 Spacer()
                 Button("Clear History") { clipboard.clearUnpinned() }
                     .buttonStyle(.borderless).font(.caption)
+                    .padding(4)
+                    .contentShape(Rectangle())
             }
         }
         .padding(12)
@@ -63,6 +65,8 @@ struct ClipboardView: View {
             Button { clipboard.togglePin(item) } label: {
                 Image(systemName: item.pinned ? "pin.fill" : "pin")
                     .foregroundColor(item.pinned ? .orange : .secondary)
+                    .padding(4)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.borderless)
             .help(item.pinned ? "Unpin" : "Pin")

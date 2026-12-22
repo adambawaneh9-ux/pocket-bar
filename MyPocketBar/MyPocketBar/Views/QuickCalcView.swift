@@ -29,6 +29,8 @@ struct QuickCalcView: View {
                     Button(copied ? "Copied!" : "Copy") { copyResult() }
                         .buttonStyle(.borderless)
                         .font(.caption)
+                        .padding(4)
+                        .contentShape(Rectangle())
                         .disabled(outcome.copyValue.isEmpty)
                 }
             }
@@ -38,6 +40,8 @@ struct QuickCalcView: View {
                 Spacer()
                 Button("Clear") { calc.clear() }
                     .buttonStyle(.borderless).font(.caption)
+                    .padding(4)
+                    .contentShape(Rectangle())
                     .disabled(calc.history.isEmpty)
             }
 
@@ -59,6 +63,7 @@ struct QuickCalcView: View {
                                     .padding(8)
                                     .background(Color.secondary.opacity(0.07))
                                     .cornerRadius(6)
+                                    .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
                         }
