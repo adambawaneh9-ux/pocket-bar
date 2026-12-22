@@ -4,10 +4,13 @@ import Security
 enum KeychainStore {
     private static let service = "com.adambawaneh.MyPocketBar.auth"
 
-    static let accessTokenAccount = "access_token"
-    static let refreshTokenAccount = "refresh_token"
+    static let clientTokenAccount = "clerk_client_token"
+    static let sessionIdAccount = "clerk_session_id"
     static let emailAccount = "user_email"
-    static let expiresAtAccount = "expires_at"
+
+    private static let legacyAccessTokenAccount = "access_token"
+    private static let legacyRefreshTokenAccount = "refresh_token"
+    private static let legacyExpiresAtAccount = "expires_at"
 
     static func save(_ value: String, account: String) throws {
         let data = Data(value.utf8)
@@ -51,10 +54,16 @@ enum KeychainStore {
     }
 
     static func clearSession() {
-        delete(account: accessTokenAccount)
-        delete(account: refreshTokenAccount)
+        delete(account: clientTokenAccount)
+        delete(account: sessionIdAccount)
         delete(account: emailAccount)
-        delete(account: expiresAtAccount)
+        deleteLegacySessionItems()
+    }
+
+    static func deleteLegacySessionItems() {
+        delete(account: legacyAccessTokenAccount)
+        delete(account: legacyRefreshTokenAccount)
+        delete(account: legacyExpiresAtAccount)
     }
 
     enum KeychainError: LocalizedError {
