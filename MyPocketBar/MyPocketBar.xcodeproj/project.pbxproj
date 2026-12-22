@@ -16,6 +16,29 @@
 		DB000000000000000000000F /* ShelfView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000007 /* ShelfView.swift */; };
 		DB0000000000000000000010 /* ClipboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000008 /* ClipboardView.swift */; };
 		DB0000000000000000000012 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000011 /* Assets.xcassets */; };
+		DB0000000000000000000026 /* PocketTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000025 /* PocketTool.swift */; };
+		DB0000000000000000000028 /* ToolSlotsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000027 /* ToolSlotsStore.swift */; };
+		DB000000000000000000002A /* FocusPulseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000029 /* FocusPulseManager.swift */; };
+		DB000000000000000000002C /* CalcEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB000000000000000000002B /* CalcEngine.swift */; };
+		DB000000000000000000002E /* LinkCleanerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB000000000000000000002D /* LinkCleanerEngine.swift */; };
+		DB0000000000000000000030 /* ColorDropperManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB000000000000000000002F /* ColorDropperManager.swift */; };
+		DB0000000000000000000032 /* MeetingClockStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000031 /* MeetingClockStore.swift */; };
+		DB0000000000000000000034 /* ScratchpadManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000033 /* ScratchpadManager.swift */; };
+		DB0000000000000000000036 /* PasswordForge.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000035 /* PasswordForge.swift */; };
+		DB0000000000000000000038 /* DiffEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000037 /* DiffEngine.swift */; };
+		DB000000000000000000003A /* AwakePulseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000039 /* AwakePulseManager.swift */; };
+		DB000000000000000000003C /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB000000000000000000003B /* SettingsView.swift */; };
+		DB000000000000000000003E /* SharedViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB000000000000000000003D /* SharedViews.swift */; };
+		DB0000000000000000000040 /* FocusPulseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB000000000000000000003F /* FocusPulseView.swift */; };
+		DB0000000000000000000042 /* QuickCalcView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000041 /* QuickCalcView.swift */; };
+		DB0000000000000000000044 /* LinkCleanerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000043 /* LinkCleanerView.swift */; };
+		DB0000000000000000000046 /* ColorDropperView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000045 /* ColorDropperView.swift */; };
+		DB0000000000000000000048 /* MeetingClockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000047 /* MeetingClockView.swift */; };
+		DB000000000000000000004A /* ScratchpadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000049 /* ScratchpadView.swift */; };
+		DB000000000000000000004C /* PasswordForgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB000000000000000000004B /* PasswordForgeView.swift */; };
+		DB000000000000000000004E /* TextDiffView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB000000000000000000004D /* TextDiffView.swift */; };
+		DB0000000000000000000050 /* AwakePulseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB000000000000000000004F /* AwakePulseView.swift */; };
+		DB0000000000000000000052 /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000051 /* IOKit.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -30,6 +53,29 @@
 		DB0000000000000000000008 /* ClipboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardView.swift; sourceTree = "<group>"; };
 		DB0000000000000000000011 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DB0000000000000000000013 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		DB0000000000000000000025 /* PocketTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PocketTool.swift; sourceTree = "<group>"; };
+		DB0000000000000000000027 /* ToolSlotsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolSlotsStore.swift; sourceTree = "<group>"; };
+		DB0000000000000000000029 /* FocusPulseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusPulseManager.swift; sourceTree = "<group>"; };
+		DB000000000000000000002B /* CalcEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalcEngine.swift; sourceTree = "<group>"; };
+		DB000000000000000000002D /* LinkCleanerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkCleanerEngine.swift; sourceTree = "<group>"; };
+		DB000000000000000000002F /* ColorDropperManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorDropperManager.swift; sourceTree = "<group>"; };
+		DB0000000000000000000031 /* MeetingClockStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingClockStore.swift; sourceTree = "<group>"; };
+		DB0000000000000000000033 /* ScratchpadManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScratchpadManager.swift; sourceTree = "<group>"; };
+		DB0000000000000000000035 /* PasswordForge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordForge.swift; sourceTree = "<group>"; };
+		DB0000000000000000000037 /* DiffEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiffEngine.swift; sourceTree = "<group>"; };
+		DB0000000000000000000039 /* AwakePulseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwakePulseManager.swift; sourceTree = "<group>"; };
+		DB000000000000000000003B /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		DB000000000000000000003D /* SharedViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedViews.swift; sourceTree = "<group>"; };
+		DB000000000000000000003F /* FocusPulseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusPulseView.swift; sourceTree = "<group>"; };
+		DB0000000000000000000041 /* QuickCalcView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickCalcView.swift; sourceTree = "<group>"; };
+		DB0000000000000000000043 /* LinkCleanerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkCleanerView.swift; sourceTree = "<group>"; };
+		DB0000000000000000000045 /* ColorDropperView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorDropperView.swift; sourceTree = "<group>"; };
+		DB0000000000000000000047 /* MeetingClockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingClockView.swift; sourceTree = "<group>"; };
+		DB0000000000000000000049 /* ScratchpadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScratchpadView.swift; sourceTree = "<group>"; };
+		DB000000000000000000004B /* PasswordForgeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordForgeView.swift; sourceTree = "<group>"; };
+		DB000000000000000000004D /* TextDiffView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextDiffView.swift; sourceTree = "<group>"; };
+		DB000000000000000000004F /* AwakePulseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwakePulseView.swift; sourceTree = "<group>"; };
+		DB0000000000000000000051 /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -37,6 +83,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DB0000000000000000000052 /* IOKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -48,6 +95,7 @@
 			children = (
 				DB0000000000000000000016 /* MyPocketBar */,
 				DB0000000000000000000019 /* Products */,
+				DB0000000000000000000053 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -69,6 +117,17 @@
 				DB0000000000000000000002 /* MorphEngine.swift */,
 				DB0000000000000000000003 /* ShelfManager.swift */,
 				DB0000000000000000000004 /* ClipboardManager.swift */,
+				DB0000000000000000000025 /* PocketTool.swift */,
+				DB0000000000000000000027 /* ToolSlotsStore.swift */,
+				DB0000000000000000000029 /* FocusPulseManager.swift */,
+				DB000000000000000000002B /* CalcEngine.swift */,
+				DB000000000000000000002D /* LinkCleanerEngine.swift */,
+				DB000000000000000000002F /* ColorDropperManager.swift */,
+				DB0000000000000000000031 /* MeetingClockStore.swift */,
+				DB0000000000000000000033 /* ScratchpadManager.swift */,
+				DB0000000000000000000035 /* PasswordForge.swift */,
+				DB0000000000000000000037 /* DiffEngine.swift */,
+				DB0000000000000000000039 /* AwakePulseManager.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -80,6 +139,17 @@
 				DB0000000000000000000006 /* MorphView.swift */,
 				DB0000000000000000000007 /* ShelfView.swift */,
 				DB0000000000000000000008 /* ClipboardView.swift */,
+				DB000000000000000000003B /* SettingsView.swift */,
+				DB000000000000000000003D /* SharedViews.swift */,
+				DB000000000000000000003F /* FocusPulseView.swift */,
+				DB0000000000000000000041 /* QuickCalcView.swift */,
+				DB0000000000000000000043 /* LinkCleanerView.swift */,
+				DB0000000000000000000045 /* ColorDropperView.swift */,
+				DB0000000000000000000047 /* MeetingClockView.swift */,
+				DB0000000000000000000049 /* ScratchpadView.swift */,
+				DB000000000000000000004B /* PasswordForgeView.swift */,
+				DB000000000000000000004D /* TextDiffView.swift */,
+				DB000000000000000000004F /* AwakePulseView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -90,6 +160,14 @@
 				DB0000000000000000000014 /* MyPocketBar.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		DB0000000000000000000053 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				DB0000000000000000000051 /* IOKit.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -169,6 +247,28 @@
 				DB000000000000000000000E /* MorphView.swift in Sources */,
 				DB000000000000000000000F /* ShelfView.swift in Sources */,
 				DB0000000000000000000010 /* ClipboardView.swift in Sources */,
+				DB0000000000000000000026 /* PocketTool.swift in Sources */,
+				DB0000000000000000000028 /* ToolSlotsStore.swift in Sources */,
+				DB000000000000000000002A /* FocusPulseManager.swift in Sources */,
+				DB000000000000000000002C /* CalcEngine.swift in Sources */,
+				DB000000000000000000002E /* LinkCleanerEngine.swift in Sources */,
+				DB0000000000000000000030 /* ColorDropperManager.swift in Sources */,
+				DB0000000000000000000032 /* MeetingClockStore.swift in Sources */,
+				DB0000000000000000000034 /* ScratchpadManager.swift in Sources */,
+				DB0000000000000000000036 /* PasswordForge.swift in Sources */,
+				DB0000000000000000000038 /* DiffEngine.swift in Sources */,
+				DB000000000000000000003A /* AwakePulseManager.swift in Sources */,
+				DB000000000000000000003C /* SettingsView.swift in Sources */,
+				DB000000000000000000003E /* SharedViews.swift in Sources */,
+				DB0000000000000000000040 /* FocusPulseView.swift in Sources */,
+				DB0000000000000000000042 /* QuickCalcView.swift in Sources */,
+				DB0000000000000000000044 /* LinkCleanerView.swift in Sources */,
+				DB0000000000000000000046 /* ColorDropperView.swift in Sources */,
+				DB0000000000000000000048 /* MeetingClockView.swift in Sources */,
+				DB000000000000000000004A /* ScratchpadView.swift in Sources */,
+				DB000000000000000000004C /* PasswordForgeView.swift in Sources */,
+				DB000000000000000000004E /* TextDiffView.swift in Sources */,
+				DB0000000000000000000050 /* AwakePulseView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -224,7 +324,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = MyPocketBar/Info.plist;
@@ -233,7 +333,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.adambawaneh.MyPocketBar;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -248,7 +348,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = MyPocketBar/Info.plist;
@@ -257,7 +357,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.adambawaneh.MyPocketBar;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;

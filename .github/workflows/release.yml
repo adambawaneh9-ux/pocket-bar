@@ -30,6 +30,8 @@ jobs:
             -configuration Release \
             CODE_SIGNING_ALLOWED=NO \
             CONFIGURATION_BUILD_DIR="$PWD/build_out" \
+            ARCHS="arm64 x86_64" \
+            ONLY_ACTIVE_ARCH=NO \
             build
 
           APP_PATH="$PWD/build_out/MyPocketBar.app"
@@ -67,10 +69,12 @@ jobs:
           if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
             TAG="${GITHUB_REF_NAME}"
           else
-            TAG="v1.2.0"
+            TAG="v2.0.0"
           fi
 
-          NOTES="MyPocketBar for macOS.
+          NOTES="MyPocketBar v2.0.0 for macOS.
+
+          Customize three menu bar tabs from 12 built-in tools, including Clipboard, Morph, Shelf, Focus Pulse, Quick Calc, Link Cleaner, Color Dropper, Meeting Clock, Scratchpad, Password Forge, Text Diff, and Awake & Pulse.
 
           Download MyPocketBar.dmg, open it, and drag MyPocketBar.app into Applications.
           On first launch, right-click MyPocketBar.app and choose Open, or allow it in System Settings → Privacy & Security.

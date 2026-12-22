@@ -368,6 +368,91 @@ a:hover { text-decoration: underline; }
   padding: 8px 12px;
 }
 
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.settings-copy {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 12px;
+}
+
+.slot-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+}
+
+.slot-btn {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.05);
+  padding: 6px 4px;
+  font: 11px var(--font);
+  cursor: pointer;
+}
+
+.slot-btn.active {
+  border-color: rgba(10, 132, 255, 0.7);
+  background: rgba(0, 0, 0, 0.09);
+}
+
+.tool-pick-list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tool-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.05);
+  text-align: left;
+  cursor: pointer;
+  font: 12px var(--font);
+}
+
+.tool-pick.current { background: rgba(0, 0, 0, 0.1); }
+.tool-pick span { color: var(--secondary); font-size: 11px; }
+
+.generic-tool {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+}
+
+.generic-tool h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.generic-tool p {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 12px;
+}
+
 .empty {
   margin: auto;
   color: var(--secondary);
@@ -537,6 +622,10 @@ a:hover { text-decoration: underline; }
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
+}
+
+.features h2 {
+  font-size: 20px;
 }
 
 .features article {
