@@ -2,10 +2,68 @@ import SwiftUI
 
 struct ContentView: View {
     @EnvironmentObject var slots: ToolSlotsStore
+    @EnvironmentObject var auth: AuthSessionStore
     @State private var selectedSlot = 0
     @State private var showSettings = false
 
     var body: some View {
+        VStack(spacing: 0) {
+            if auth.isRestoring {
+                restoringView
+            } else if !auth.isSignedIn {
+                LoginView()
+            } else {
+                signedInContent
+            }
+
+            Divider()
+
+            HStack {
+                Text("MyPocketBar").font(.caption).foregroundColor(.secondary)
+                Spacer()
+                if auth.isSignedIn {
+                    Button {
+                        showSettings.toggle()
+                    } label: {
+                        Image(systemName: "gearshape")
+                            .font(.caption)
+                            .foregroundColor(showSettings ? .primary : .secondary)
+                    }
+                    .buttonStyle(.borderless)
+                    .help("Settings")
+                }
+                Button("Quit") { NSApplication.shared.terminate(nil) }
+                    .buttonStyle(.borderless)
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+                    .keyboardShortcut("q")
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+        }
+        .frame(width: 360, height: 460)
+        .onChange(of: slots.slots) { _ in
+            if selectedSlot > 2 { selectedSlot = 0 }
+        }
+        .onChange(of: auth.isSignedIn) { signedIn in
+            if !signedIn { showSettings = false }
+        }
+    }
+
+    private var restoringView: some View {
+        VStack(spacing: 10) {
+            Image(systemName: "sparkles")
+                .font(.system(size: 24))
+                .foregroundColor(.accentColor)
+            ProgressView()
+            Text("Checking sign-in…")
+                .font(.caption)
+                .foregroundColor(.secondary)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private var signedInContent: some View {
         VStack(spacing: 0) {
             if showSettings {
                 HStack {
@@ -38,33 +96,6 @@ struct ContentView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-
-            Divider()
-
-            HStack {
-                Text("MyPocketBar").font(.caption).foregroundColor(.secondary)
-                Spacer()
-                Button {
-                    showSettings.toggle()
-                } label: {
-                    Image(systemName: "gearshape")
-                        .font(.caption)
-                        .foregroundColor(showSettings ? .primary : .secondary)
-                }
-                .buttonStyle(.borderless)
-                .help("Settings")
-                Button("Quit") { NSApplication.shared.terminate(nil) }
-                    .buttonStyle(.borderless)
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-                    .keyboardShortcut("q")
-            }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
-        }
-        .frame(width: 360, height: 460)
-        .onChange(of: slots.slots) { _ in
-            if selectedSlot > 2 { selectedSlot = 0 }
         }
     }
 

@@ -3,9 +3,18 @@ import AppKit
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     static weak var awake: AwakePulseManager?
+    static weak var auth: AuthSessionStore?
 
     func applicationWillTerminate(_ notification: Notification) {
         AppDelegate.awake?.disable()
+    }
+
+    func application(_ application: NSApplication, open urls: [URL]) {
+        Task { @MainActor in
+            for url in urls {
+                AppDelegate.auth?.handleOpenURL(url)
+            }
+        }
     }
 }
 
@@ -21,11 +30,15 @@ struct MyPocketBarApp: App {
     @StateObject private var clock = MeetingClockStore()
     @StateObject private var pad = ScratchpadManager()
     @StateObject private var awake = AwakePulseManager()
+    @StateObject private var auth = AuthSessionStore()
 
     var body: some Scene {
         MenuBarExtra {
             ContentView()
-                .onAppear { AppDelegate.awake = awake }
+                .onAppear {
+                    AppDelegate.awake = awake
+                    AppDelegate.auth = auth
+                }
                 .environmentObject(clipboard)
                 .environmentObject(shelf)
                 .environmentObject(slots)
@@ -35,6 +48,10 @@ struct MyPocketBarApp: App {
                 .environmentObject(clock)
                 .environmentObject(pad)
                 .environmentObject(awake)
+                .environmentObject(auth)
+                .onOpenURL { url in
+                    auth.handleOpenURL(url)
+                }
         } label: {
             HStack(spacing: 3) {
                 Image(systemName: "sparkles")
