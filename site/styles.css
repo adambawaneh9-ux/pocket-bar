@@ -468,6 +468,13 @@ a:hover { text-decoration: underline; }
   color: var(--secondary);
 }
 
+#login-email-step,
+#login-code-step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .login-panel input {
   width: 100%;
   border: 1px solid var(--hairline);
@@ -483,9 +490,16 @@ a:hover { text-decoration: underline; }
 }
 
 .login-primary {
+  display: block;
+  width: 100%;
+  margin-top: 2px;
+  padding: 7px 10px;
   background: var(--blue);
   color: #fff;
-  border-color: var(--blue);
+  border: 1px solid var(--blue);
+  border-radius: 6px;
+  font: 13px/1.2 var(--font);
+  font-weight: 600;
 }
 
 .login-links {
@@ -665,6 +679,12 @@ a:hover { text-decoration: underline; }
   border-radius: 6px;
   background: #fff;
   color: var(--text);
+}
+
+.login-panel .login-primary {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
 }
 
 .shelf-row { align-items: center; cursor: default; }
