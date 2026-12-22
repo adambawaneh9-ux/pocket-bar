@@ -3,8 +3,6 @@ import Foundation
 enum SupabaseConfig {
     static let baseURL = URL(string: "https://iblvhgxaptislxqzdqyi.supabase.co")!
     static let apiKey = "sb_publishable_6oVZTf8BWxglX0G-5L5bdQ_45Md3yLD"
-    static let redirectURL = "mypocketbar://auth-callback"
-    static let callbackScheme = "mypocketbar"
 }
 
 struct AuthSession: Equatable {
@@ -23,8 +21,6 @@ enum AuthClientError: LocalizedError {
     case invalidEmail
     case invalidCode
     case server(String)
-    case googleDisabled
-    case cancelled
     case missingTokens
     case network(String)
 
@@ -36,12 +32,8 @@ enum AuthClientError: LocalizedError {
             return "Enter the 6-digit code from your email."
         case .server(let message):
             return message
-        case .googleDisabled:
-            return "Google Sign-In isn’t enabled yet. Sign in with an Email Code, or enable Google in the Supabase dashboard under Authentication → Providers."
-        case .cancelled:
-            return "Google Sign-In was cancelled."
         case .missingTokens:
-            return "Sign-in finished without a session. Try Email Code, or enable Google in Supabase Authentication → Providers."
+            return "Sign-in finished without a session. Request a new code and try again."
         case .network(let message):
             return message
         }
@@ -102,68 +94,6 @@ final class SupabaseAuthClient {
         )
     }
 
-    func isGoogleEnabled() async throws -> Bool {
-        let data = try await request(path: "/auth/v1/settings", method: "GET")
-        let json = try JSONSerialization.jsonObject(with: data) as? [String: Any]
-        let external = json?["external"] as? [String: Any]
-        return (external?["google"] as? Bool) ?? false
-    }
-
-    func googleAuthorizeURL(codeChallenge: String) -> URL {
-        var components = URLComponents(string: "https://iblvhgxaptislxqzdqyi.supabase.co/auth/v1/authorize")!
-        components.queryItems = [
-            URLQueryItem(name: "provider", value: "google"),
-            URLQueryItem(name: "redirect_to", value: SupabaseConfig.redirectURL),
-            URLQueryItem(name: "code_challenge", value: codeChallenge),
-            URLQueryItem(name: "code_challenge_method", value: "s256")
-        ]
-        return components.url!
-    }
-
-    func exchangeAuthCode(_ code: String, codeVerifier: String) async throws -> AuthSession {
-        let data = try await request(
-            path: "/auth/v1/token?grant_type=pkce",
-            method: "POST",
-            body: [
-                "auth_code": code,
-                "code_verifier": codeVerifier
-            ]
-        )
-        return try decodeSession(data, fallbackEmail: "")
-    }
-
-    func session(fromCallback url: URL, codeVerifier: String) async throws -> AuthSession {
-        let parsed = Self.parseCallback(url)
-        if let error = parsed.error {
-            if Self.isGoogleDisabled(error) {
-                throw AuthClientError.googleDisabled
-            }
-            throw AuthClientError.server(error)
-        }
-        if let access = parsed.accessToken, let refresh = parsed.refreshToken {
-            var session = AuthSession(
-                accessToken: access,
-                refreshToken: refresh,
-                email: parsed.email ?? "",
-                expiresAt: parsed.expiresAt ?? Self.expiry(fromJWT: access)
-            )
-            if session.email.isEmpty {
-                let user = try await fetchUser(accessToken: access)
-                session.email = user.email ?? ""
-            }
-            return session
-        }
-        if let code = parsed.code {
-            var session = try await exchangeAuthCode(code, codeVerifier: codeVerifier)
-            if session.email.isEmpty {
-                let user = try await fetchUser(accessToken: session.accessToken)
-                session.email = user.email ?? ""
-            }
-            return session
-        }
-        throw AuthClientError.missingTokens
-    }
-
     private func decodeSession(_ data: Data, fallbackEmail: String) throws -> AuthSession {
         let payload = try decoder.decode(TokenResponse.self, from: data)
         guard let access = payload.accessToken, let refresh = payload.refreshToken else {
@@ -219,11 +149,7 @@ final class SupabaseAuthClient {
             return data
         }
 
-        let message = Self.errorMessage(from: data, status: status)
-        if Self.isGoogleDisabled(message) {
-            throw AuthClientError.googleDisabled
-        }
-        throw AuthClientError.server(message)
+        throw AuthClientError.server(Self.errorMessage(from: data, status: status))
     }
 
     private static func errorMessage(from data: Data, status: Int) -> String {
@@ -252,55 +178,6 @@ final class SupabaseAuthClient {
             return "Please wait a moment before requesting another code."
         }
         return raw
-    }
-
-    static func isGoogleDisabled(_ message: String) -> Bool {
-        let lower = message.lowercased()
-        return lower.contains("provider is not enabled")
-            || lower.contains("unsupported provider")
-            || lower.contains("validation_failed") && lower.contains("provider")
-    }
-
-    struct CallbackPayload {
-        var accessToken: String?
-        var refreshToken: String?
-        var code: String?
-        var email: String?
-        var expiresAt: Date?
-        var error: String?
-    }
-
-    static func parseCallback(_ url: URL) -> CallbackPayload {
-        var values: [String: String] = [:]
-        if let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems {
-            for item in items {
-                if let value = item.value { values[item.name] = value }
-            }
-        }
-        if let fragment = url.fragment, !fragment.isEmpty {
-            for pair in fragment.split(separator: "&") {
-                let parts = pair.split(separator: "=", maxSplits: 1).map(String.init)
-                guard parts.count == 2 else { continue }
-                values[parts[0]] = parts[1].removingPercentEncoding ?? parts[1]
-            }
-        }
-
-        var payload = CallbackPayload()
-        payload.accessToken = values["access_token"]
-        payload.refreshToken = values["refresh_token"]
-        payload.code = values["code"]
-        payload.email = values["email"]
-        if let expires = values["expires_at"], let interval = TimeInterval(expires) {
-            payload.expiresAt = Date(timeIntervalSince1970: interval)
-        } else if let expiresIn = values["expires_in"], let seconds = TimeInterval(expiresIn) {
-            payload.expiresAt = Date().addingTimeInterval(seconds)
-        }
-        if let description = values["error_description"], !description.isEmpty {
-            payload.error = description.replacingOccurrences(of: "+", with: " ")
-        } else if let error = values["error"], !error.isEmpty {
-            payload.error = error
-        }
-        return payload
     }
 
     static func expiry(fromJWT token: String) -> Date? {

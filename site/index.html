@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MyPocketBar v2.1.0 — Account Sign-In, Settings, and 12 tools</title>
-  <meta name="description" content="MyPocketBar v2.1.0 is a macOS menu bar utility with native email and Google Sign-In, Settings with 12 customizable tools, and no payment wall.">
+  <title>MyPocketBar v2.0.0 — Email Sign-In, Settings, and 12 tools</title>
+  <meta name="description" content="MyPocketBar v2.0.0 is a macOS menu bar utility with native email verification code sign-in, Settings with 12 customizable tools, and no payment wall.">
   <link rel="icon" href="./assets/mypocketbar-icon.png">
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -26,7 +26,7 @@
     <section class="hero">
       <img class="hero-icon" src="./assets/mypocketbar-icon.png" alt="MyPocketBar app icon" width="96" height="96">
       <h1>MyPocketBar</h1>
-      <p class="lede">Sign in with an email code or Google, then keep twelve native Mac tools in your menu bar. Customize three active tabs from Settings.</p>
+      <p class="lede">Sign in with an email verification code, then keep twelve native Mac tools in your menu bar. Customize three active tabs from Settings.</p>
       <div class="cta-row">
         <a class="btn-primary" id="download-macos" href="https://github.com/mypocketbar/mypocketbar/releases/latest/download/MyPocketBar.dmg">Download for macOS</a>
       </div>
@@ -35,7 +35,7 @@
         <span aria-hidden="true">·</span>
         <a href="https://github.com/mypocketbar/mypocketbar/releases">View Releases on GitHub</a>
       </p>
-      <p class="hero-meta">v2.1.0 · macOS 13 or later · Menu bar app · Free</p>
+      <p class="hero-meta">v2.0.0 · macOS 13 or later · Menu bar app · Free</p>
     </section>
 
     <section class="preview-section" id="preview">
@@ -74,25 +74,22 @@
           <div class="popover" id="popover" role="dialog" aria-label="MyPocketBar">
             <div class="login-panel" id="login-panel">
               <div class="login-mark" aria-hidden="true">✦</div>
-              <strong>Sign in to MyPocketBar</strong>
-              <p>Use an email verification code or continue with Google. All 12 tools stay free after you sign in.</p>
+              <strong id="login-title">Sign in to MyPocketBar</strong>
+              <p id="login-subtitle">Enter your email to get a verification code</p>
               <div id="login-email-step">
                 <label class="login-label" for="login-email">Email</label>
                 <input id="login-email" type="email" placeholder="you@example.com" autocomplete="username">
-                <button type="button" class="small-btn login-primary" id="login-send">Send Verification Code</button>
+                <button type="button" class="small-btn login-primary" id="login-send">Continue</button>
               </div>
               <div id="login-code-step" hidden>
-                <p class="login-hint" id="login-code-hint">Enter the 6-digit code sent to your email</p>
-                <input id="login-code" type="text" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code">
+                <input id="login-code" class="login-code" type="text" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code">
                 <button type="button" class="small-btn login-primary" id="login-verify">Verify &amp; Sign In</button>
                 <div class="login-links">
                   <button type="button" class="text-btn" id="login-resend">Resend code</button>
-                  <button type="button" class="text-btn" id="login-other-email">Use different email</button>
+                  <button type="button" class="text-btn" id="login-other-email">Change email</button>
                 </div>
               </div>
               <p class="login-error" id="login-error" hidden></p>
-              <div class="login-or"><span>or</span></div>
-              <button type="button" class="small-btn" id="login-google">Continue with Google</button>
             </div>
             <div class="segmented" role="tablist" aria-label="MyPocketBar tabs" id="tab-bar" hidden>
               <button type="button" class="seg active" role="tab" id="tab-0" aria-selected="true" data-slot="0">Clipboard</button>
@@ -194,7 +191,7 @@
     <section class="features" id="features">
       <article>
         <h2>Account Sign-In</h2>
-        <p>Sign in from the popover with a 6-digit email verification code or Continue with Google. Sessions stay in Keychain, refresh automatically, and Settings shows your email with Sign Out. There is no payment or subscription wall.</p>
+        <p>Sign in from the popover with a 6-digit email verification code. Enter your email, tap Continue, then enter the code and Verify &amp; Sign In. Sessions stay in Keychain, refresh automatically, and Settings shows your email with Sign Out. There is no payment or subscription wall.</p>
       </article>
       <article>
         <h2>Settings</h2>
@@ -263,7 +260,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>MyPocketBar v2.1.0 · Copyright © 2026 Adam Bawaneh</p>
+    <p>MyPocketBar v2.0.0 · Copyright © 2026 Adam Bawaneh</p>
     <p>
       <a href="https://github.com/mypocketbar/mypocketbar">Source</a>
       ·

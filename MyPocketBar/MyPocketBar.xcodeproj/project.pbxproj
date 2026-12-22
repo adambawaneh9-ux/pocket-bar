@@ -42,9 +42,7 @@
 		DB0000000000000000000055 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000054 /* KeychainStore.swift */; };
 		DB0000000000000000000057 /* SupabaseAuthClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000056 /* SupabaseAuthClient.swift */; };
 		DB0000000000000000000059 /* AuthSessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000058 /* AuthSessionStore.swift */; };
-		DB000000000000000000005B /* GoogleSignInCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB000000000000000000005A /* GoogleSignInCoordinator.swift */; };
 		DB000000000000000000005D /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB000000000000000000005C /* LoginView.swift */; };
-		DB000000000000000000005F /* AuthenticationServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DB000000000000000000005E /* AuthenticationServices.framework */; };
 		DB0000000000000000000061 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000060 /* Security.framework */; };
 /* End PBXBuildFile section */
 
@@ -86,9 +84,7 @@
 		DB0000000000000000000054 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
 		DB0000000000000000000056 /* SupabaseAuthClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseAuthClient.swift; sourceTree = "<group>"; };
 		DB0000000000000000000058 /* AuthSessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSessionStore.swift; sourceTree = "<group>"; };
-		DB000000000000000000005A /* GoogleSignInCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleSignInCoordinator.swift; sourceTree = "<group>"; };
 		DB000000000000000000005C /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
-		DB000000000000000000005E /* AuthenticationServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AuthenticationServices.framework; path = System/Library/Frameworks/AuthenticationServices.framework; sourceTree = SDKROOT; };
 		DB0000000000000000000060 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
@@ -98,7 +94,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				DB0000000000000000000052 /* IOKit.framework in Frameworks */,
-				DB000000000000000000005F /* AuthenticationServices.framework in Frameworks */,
 				DB0000000000000000000061 /* Security.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -147,7 +142,6 @@
 				DB0000000000000000000054 /* KeychainStore.swift */,
 				DB0000000000000000000056 /* SupabaseAuthClient.swift */,
 				DB0000000000000000000058 /* AuthSessionStore.swift */,
-				DB000000000000000000005A /* GoogleSignInCoordinator.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -187,7 +181,6 @@
 			isa = PBXGroup;
 			children = (
 				DB0000000000000000000051 /* IOKit.framework */,
-				DB000000000000000000005E /* AuthenticationServices.framework */,
 				DB0000000000000000000060 /* Security.framework */,
 			);
 			name = Frameworks;
@@ -295,7 +288,6 @@
 				DB0000000000000000000055 /* KeychainStore.swift in Sources */,
 				DB0000000000000000000057 /* SupabaseAuthClient.swift in Sources */,
 				DB0000000000000000000059 /* AuthSessionStore.swift in Sources */,
-				DB000000000000000000005B /* GoogleSignInCoordinator.swift in Sources */,
 				DB000000000000000000005D /* LoginView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -352,7 +344,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = MyPocketBar/Info.plist;
@@ -361,7 +353,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 2.1.0;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.adambawaneh.MyPocketBar;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -376,7 +368,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = MyPocketBar/Info.plist;
@@ -385,7 +377,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 2.1.0;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.adambawaneh.MyPocketBar;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;

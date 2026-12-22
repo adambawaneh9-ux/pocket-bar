@@ -4,7 +4,7 @@
   <img src="site/assets/mypocketbar-icon.png" alt="MyPocketBar app icon" width="128" height="128">
 </p>
 
-MyPocketBar is a lightweight macOS menu bar utility. Version 2.1.0 adds native account sign-in, keeps three active tabs in a compact popover, and lets you swap any of them among 12 native tools — from clipboard history and a file shelf to a focus timer, calculator, color dropper, and keep-awake pulse.
+MyPocketBar is a lightweight macOS menu bar utility. Version 2.0.0 adds native email-code sign-in, keeps three active tabs in a compact popover, and lets you swap any of them among 12 native tools — from clipboard history and a file shelf to a focus timer, calculator, color dropper, and keep-awake pulse.
 
 **Live website:** [https://mypocketbar.github.io/mypocketbar/](https://mypocketbar.github.io/mypocketbar/)
 
@@ -12,16 +12,16 @@ MyPocketBar is a lightweight macOS menu bar utility. Version 2.1.0 adds native a
 
 ## Features
 
-Sign in from the popover with an **email verification code** or **Continue with Google**. Sessions stay in the macOS Keychain and refresh automatically. Settings shows the signed-in email and a Sign Out button. There is no payment or subscription wall — every tool stays available after sign-in.
+Sign in from the popover with a 6-digit **email verification code**. Sessions stay in the macOS Keychain and refresh automatically. Settings shows the signed-in email and a Sign Out button. There is no payment or subscription wall — every tool stays available after sign-in.
 
 The tab bar always shows **3 active tools**. Defaults are Clipboard, Morph, and Shelf. Open **Settings** from the gear in the footer to assign any of the 12 tools to Tab 1, Tab 2, or Tab 3. Picking a tool that already occupies another slot swaps the two slots. Your selection is saved in `UserDefaults` (`selectedToolSlots`) across launches, and **Reset to Defaults** restores Clipboard, Morph, and Shelf.
 
 ### Account Sign-In
 
-- **Email verification code** — Enter your email, tap **Send Verification Code**, then enter the 6-digit code and **Verify & Sign In**. Resend the code or switch to a different email at any time.
-- **Continue with Google** — Opens a native browser session and returns to MyPocketBar through `mypocketbar://auth-callback`. If Google is not enabled yet in the Supabase dashboard, the app asks you to use Email Code or enable Google under Authentication → Providers.
+- **Step 1 — Email** — Enter your email and tap **Continue**. MyPocketBar sends a 6-digit verification code.
+- **Step 2 — Code** — Enter the code from your email and tap **Verify & Sign In**. Use **Resend code** or **Change email** if you need to.
 - **Stay signed in** — Access token, refresh token, and email are stored in Keychain. Expired access tokens refresh automatically.
-- **Sign Out** — Settings shows your email at the top, with a Sign Out button that ends the Supabase session and clears Keychain.
+- **Sign Out** — Settings shows your email at the top, with a Sign Out button that ends the session and clears Keychain.
 
 ### The 12 tools
 
@@ -54,4 +54,4 @@ Open `MyPocketBar/MyPocketBar.xcodeproj` in Xcode, or build from the command lin
 xcodebuild -project MyPocketBar/MyPocketBar.xcodeproj -scheme MyPocketBar -configuration Release CODE_SIGNING_ALLOWED=NO ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO build
 ```
 
-Requires macOS 13 or later. Version 2.1.0 is a universal `arm64` + `x86_64` build.
+Requires macOS 13 or later. Version 2.0.0 is a universal `arm64` + `x86_64` build.

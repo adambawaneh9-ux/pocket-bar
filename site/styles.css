@@ -476,6 +476,12 @@ a:hover { text-decoration: underline; }
   font: 13px var(--font);
 }
 
+.login-code {
+  font: 18px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.28em;
+  text-align: center;
+}
+
 .login-primary {
   background: var(--blue);
   color: #fff;
@@ -490,22 +496,6 @@ a:hover { text-decoration: underline; }
 .login-error {
   color: #c93400 !important;
   text-align: left;
-}
-
-.login-or {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--secondary);
-  font-size: 11px;
-}
-
-.login-or::before,
-.login-or::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--hairline);
 }
 
 .account-card {

@@ -69,12 +69,12 @@ jobs:
           if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
             TAG="${GITHUB_REF_NAME}"
           else
-            TAG="v2.1.0"
+            TAG="v2.0.0"
           fi
 
-          NOTES="MyPocketBar v2.1.0 for macOS.
+          NOTES="MyPocketBar v2.0.0 for macOS.
 
-          Sign in with an email verification code or Google, then keep using Settings and all 12 customizable tools. Sessions persist in Keychain and refresh automatically. There is no payment or subscription wall.
+          Sign in with a 6-digit email verification code, then keep using Settings and all 12 customizable tools. Sessions persist in Keychain and refresh automatically. There is no payment or subscription wall.
 
           Customize three menu bar tabs from 12 built-in tools, including Clipboard, Morph, Shelf, Focus Pulse, Quick Calc, Link Cleaner, Color Dropper, Meeting Clock, Scratchpad, Password Forge, Text Diff, and Awake & Pulse.
 
