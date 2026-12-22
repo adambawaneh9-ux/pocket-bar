@@ -435,6 +435,95 @@ a:hover { text-decoration: underline; }
 .tool-pick.current { background: rgba(0, 0, 0, 0.1); }
 .tool-pick span { color: var(--secondary); font-size: 11px; }
 
+.login-panel {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 20px 12px;
+  text-align: center;
+  overflow: auto;
+}
+
+.login-panel[hidden] { display: none; }
+
+.login-mark {
+  font-size: 26px;
+  color: var(--blue);
+}
+
+.login-panel p {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 12px;
+}
+
+.login-label {
+  display: block;
+  text-align: left;
+  font-size: 11px;
+  color: var(--secondary);
+}
+
+.login-panel input {
+  width: 100%;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font: 13px var(--font);
+}
+
+.login-primary {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+
+.login-links {
+  display: flex;
+  justify-content: space-between;
+}
+
+.login-error {
+  color: #c93400 !important;
+  text-align: left;
+}
+
+.login-or {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--secondary);
+  font-size: 11px;
+}
+
+.login-or::before,
+.login-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--hairline);
+}
+
+.account-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.account-label {
+  font-size: 11px;
+  color: var(--secondary);
+  font-weight: 600;
+}
+
 .generic-tool {
   display: flex;
   flex-direction: column;

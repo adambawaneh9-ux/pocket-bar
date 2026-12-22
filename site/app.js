@@ -24,6 +24,9 @@
     slot: 0,
     slots: ["clipboard", "morph", "shelf"],
     settings: false,
+    signedIn: false,
+    email: "",
+    awaitingCode: false,
     editingSlot: 0,
     query: "",
     copiedClip: null,
@@ -36,14 +39,14 @@
     morphCopied: false,
     clips: [
       { id: "c1", text: "https://example.com/article?utm_source=newsletter&utm_medium=email&id=42", pinned: true },
-      { id: "c2", text: "Meeting notes: ship MyPocketBar 2.0.0 after Settings and the 12 tools are signed off.", pinned: false },
-      { id: "c3", text: '{"app":"MyPocketBar","version":"2.0.0","tabs":["Clipboard","Morph","Shelf"]}', pinned: false },
+      { id: "c2", text: "Meeting notes: ship MyPocketBar 2.1.0 after Account Sign-In, Settings, and the 12 tools are signed off.", pinned: false },
+      { id: "c3", text: '{"app":"MyPocketBar","version":"2.1.0","tabs":["Clipboard","Morph","Shelf"]}', pinned: false },
       { id: "c4", text: "Contact hello@example.com or visit https://mypocketbar.app/docs", pinned: false }
     ],
     shelf: [
       { id: "s1", kind: "file", title: "MyPocketBar-notes.pdf", subtitle: "~/Documents", pinned: true },
       { id: "s2", kind: "url", title: "github.com", subtitle: "https://github.com/mypocketbar/mypocketbar", pinned: false },
-      { id: "s3", kind: "text", title: "Release checklist", subtitle: "86 chars", value: "Release checklist: tag v2.0.0, notarize later, publish the download page.", pinned: false }
+      { id: "s3", kind: "text", title: "Release checklist", subtitle: "86 chars", value: "Release checklist: tag v2.1.0, notarize later, publish the download page.", pinned: false }
     ]
   };
 
@@ -216,7 +219,7 @@
 
   function renderBadge() {
     const badge = $("shelf-badge");
-    if (state.shelf.length) {
+    if (state.signedIn && state.shelf.length) {
       badge.hidden = false;
       badge.textContent = String(state.shelf.length);
     } else {
@@ -493,13 +496,50 @@
     renderSettings();
   }
 
+  function showLoginError(message) {
+    const error = $("login-error");
+    error.hidden = !message;
+    error.textContent = message || "";
+  }
+
+  function renderLogin() {
+    $("login-email-step").hidden = state.awaitingCode;
+    $("login-code-step").hidden = !state.awaitingCode;
+    if (state.awaitingCode) {
+      $("login-code-hint").textContent = `Enter the 6-digit code sent to ${state.email}`;
+    }
+  }
+
+  function setSignedIn(signedIn, email) {
+    state.signedIn = signedIn;
+    state.email = email || "";
+    $("login-panel").hidden = signedIn;
+    $("settings-btn").hidden = !signedIn;
+    $("account-email").textContent = state.email || "Signed in";
+    renderBadge();
+    if (signedIn) {
+      showLoginError("");
+      setSlot(state.slot);
+    } else {
+      state.settings = false;
+      state.awaitingCode = false;
+      $("tab-bar").hidden = true;
+      $("settings-head").hidden = true;
+      hideAllPanels();
+      $("login-code").value = "";
+      renderLogin();
+    }
+  }
+
   function setSettings(open) {
+    if (!state.signedIn) return;
     state.settings = open;
     $("tab-bar").hidden = open;
     $("settings-head").hidden = !open;
     if (open) {
       hideAllPanels();
       $("panel-settings").hidden = false;
+      $("account-email").textContent = state.email || "Signed in";
       renderSettings();
     } else {
       setSlot(state.slot);
@@ -508,8 +548,10 @@
   }
 
   function setSlot(slot) {
+    if (!state.signedIn) return;
     state.slot = slot;
     state.settings = false;
+    $("login-panel").hidden = true;
     $("tab-bar").hidden = false;
     $("settings-head").hidden = true;
     const id = state.slots[slot];
@@ -644,6 +686,42 @@
     menubar.setAttribute("aria-expanded", "false");
   });
 
+  $("login-send").addEventListener("click", () => {
+    const email = $("login-email").value.trim().toLowerCase();
+    if (!email.includes("@") || !email.includes(".")) {
+      showLoginError("Enter a valid email address.");
+      return;
+    }
+    state.email = email;
+    state.awaitingCode = true;
+    showLoginError("");
+    renderLogin();
+  });
+  $("login-resend").addEventListener("click", () => {
+    showLoginError("");
+  });
+  $("login-other-email").addEventListener("click", () => {
+    state.awaitingCode = false;
+    $("login-code").value = "";
+    showLoginError("");
+    renderLogin();
+  });
+  $("login-code").addEventListener("input", (e) => {
+    e.target.value = e.target.value.replace(/\D/g, "").slice(0, 6);
+  });
+  $("login-verify").addEventListener("click", () => {
+    const code = $("login-code").value.trim();
+    if (!/^\d{6}$/.test(code)) {
+      showLoginError("Enter the 6-digit code from your email.");
+      return;
+    }
+    setSignedIn(true, state.email);
+  });
+  $("login-google").addEventListener("click", () => {
+    setSignedIn(true, "google.user@example.com");
+  });
+  $("sign-out").addEventListener("click", () => setSignedIn(false));
+
   $("settings-btn").addEventListener("click", () => setSettings(!state.settings));
   $("settings-done").addEventListener("click", () => setSettings(false));
   $("reset-slots").addEventListener("click", () => {
@@ -658,5 +736,6 @@
   renderClipboard();
   renderMorph();
   renderShelf();
-  setSlot(0);
+  renderLogin();
+  setSignedIn(false);
 })();

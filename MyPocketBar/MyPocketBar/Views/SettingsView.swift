@@ -2,10 +2,15 @@ import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject var slots: ToolSlotsStore
+    @EnvironmentObject var auth: AuthSessionStore
     @State private var editingSlot = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
+            accountSection
+
+            Divider()
+
             Text("Choose the 3 tools that appear in the tab bar.")
                 .font(.caption)
                 .foregroundColor(.secondary)
@@ -36,6 +41,29 @@ struct SettingsView: View {
             .font(.caption)
         }
         .padding(12)
+    }
+
+    private var accountSection: some View {
+        HStack(alignment: .center, spacing: 8) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Account")
+                    .font(.caption.bold())
+                    .foregroundColor(.secondary)
+                Text(auth.email.isEmpty ? "Signed in" : auth.email)
+                    .font(.system(size: 12, weight: .medium))
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 8)
+            Button(auth.isBusy ? "Signing Out…" : "Sign Out") {
+                Task { await auth.signOut() }
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.small)
+            .disabled(auth.isBusy)
+        }
+        .padding(8)
+        .background(Color.secondary.opacity(0.08))
+        .cornerRadius(6)
     }
 
     private func slotButton(_ index: Int) -> some View {
