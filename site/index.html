@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MyPocketBar — Clipboard, Morph, and Shelf in your menu bar</title>
-  <meta name="description" content="MyPocketBar is a macOS menu bar utility for clipboard history, text morphing, and a temporary shelf.">
+  <title>MyPocketBar v2.0.0 — 12 menu bar tools, 3 customizable tabs</title>
+  <meta name="description" content="MyPocketBar v2.0.0 is a macOS menu bar utility with customizable 3-slot Settings and 12 built-in native tools.">
   <link rel="icon" href="./assets/mypocketbar-icon.png">
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -26,7 +26,7 @@
     <section class="hero">
       <img class="hero-icon" src="./assets/mypocketbar-icon.png" alt="MyPocketBar app icon" width="96" height="96">
       <h1>MyPocketBar</h1>
-      <p class="lede">Clipboard history, text morphing, and a temporary shelf — right from your Mac menu bar.</p>
+      <p class="lede">Twelve native Mac tools in your menu bar. Keep three active tabs, then swap any of them from Settings.</p>
       <div class="cta-row">
         <a class="btn-primary" id="download-macos" href="https://github.com/mypocketbar/mypocketbar/releases/latest/download/MyPocketBar.dmg">Download for macOS</a>
       </div>
@@ -35,13 +35,13 @@
         <span aria-hidden="true">·</span>
         <a href="https://github.com/mypocketbar/mypocketbar/releases">View Releases on GitHub</a>
       </p>
-      <p class="hero-meta">macOS 13 or later · Menu bar app · Free</p>
+      <p class="hero-meta">v2.0.0 · macOS 13 or later · Menu bar app · Free</p>
     </section>
 
     <section class="preview-section" id="preview">
       <div class="section-copy">
         <h2>Try the real layout</h2>
-        <p>This preview matches the MyPocketBar popover: tabs at the top, tools in the middle, and MyPocketBar / Quit in the footer. Click the sparkles icon in the menu bar to open or close it.</p>
+        <p>This preview matches the MyPocketBar popover: three tabs at the top, the active tool in the middle, and MyPocketBar / Settings / Quit in the footer. Open Settings to swap any tab among the 12 tools. Click the sparkles icon in the menu bar to open or close it.</p>
       </div>
 
       <div class="mac-stage" id="mac-stage">
@@ -72,10 +72,14 @@
 
         <div class="desktop">
           <div class="popover" id="popover" role="dialog" aria-label="MyPocketBar">
-            <div class="segmented" role="tablist" aria-label="MyPocketBar tabs">
-              <button type="button" class="seg active" role="tab" id="tab-clipboard" aria-selected="true" data-tab="clipboard">Clipboard</button>
-              <button type="button" class="seg" role="tab" id="tab-morph" aria-selected="false" data-tab="morph">Morph</button>
-              <button type="button" class="seg" role="tab" id="tab-shelf" aria-selected="false" data-tab="shelf">Shelf</button>
+            <div class="segmented" role="tablist" aria-label="MyPocketBar tabs" id="tab-bar">
+              <button type="button" class="seg active" role="tab" id="tab-0" aria-selected="true" data-slot="0">Clipboard</button>
+              <button type="button" class="seg" role="tab" id="tab-1" aria-selected="false" data-slot="1">Morph</button>
+              <button type="button" class="seg" role="tab" id="tab-2" aria-selected="false" data-slot="2">Shelf</button>
+            </div>
+            <div class="settings-head" id="settings-head" hidden>
+              <strong>Settings</strong>
+              <button type="button" class="text-btn" id="settings-done">Done</button>
             </div>
             <div class="hairline"></div>
 
@@ -134,10 +138,24 @@
               </div>
             </div>
 
+            <div class="panel" id="panel-generic" role="tabpanel" hidden>
+              <div class="generic-tool" id="generic-tool"></div>
+            </div>
+
+            <div class="panel" id="panel-settings" role="tabpanel" hidden>
+              <p class="settings-copy">Choose the 3 tools that appear in the tab bar. Picking a tool already in another slot swaps the two tabs.</p>
+              <div class="slot-row" id="slot-row"></div>
+              <div class="tool-pick-list" id="tool-pick-list"></div>
+              <button type="button" class="text-btn" id="reset-slots">Reset to Defaults</button>
+            </div>
+
             <div class="hairline"></div>
             <div class="popover-footer">
               <span>MyPocketBar</span>
-              <button type="button" class="text-btn" id="quit-btn">Quit</button>
+              <div class="footer-actions">
+                <button type="button" class="icon-btn" id="settings-btn" title="Settings" aria-label="Settings">⚙</button>
+                <button type="button" class="text-btn" id="quit-btn">Quit</button>
+              </div>
             </div>
           </div>
         </div>
@@ -146,16 +164,56 @@
 
     <section class="features" id="features">
       <article>
+        <h2>Settings</h2>
+        <p>The footer gear opens an inline Settings view. Assign Tab 1, Tab 2, and Tab 3 from all 12 tools, swap duplicates cleanly, persist the choice, or reset to Clipboard, Morph, and Shelf.</p>
+      </article>
+      <article>
         <h2>Clipboard</h2>
         <p>MyPocketBar remembers what you copy. Search the history, pin the clips you reuse, and click a row to copy it again. A green Copied! mark confirms the pasteboard update.</p>
       </article>
       <article>
         <h2>Morph</h2>
-        <p>Clean Links strips tracking parameters. Redact Secrets hides tokens, emails, cards, and phone numbers. Fix PDF Breaks, Extract Links &amp; Emails, Pretty JSON, and Plain &amp; Trim reshape the current clipboard. Auto-clean copied URLs can run as you copy.</p>
+        <p>Clean Links strips tracking parameters. Redact Secrets hides tokens, emails, cards, and phone numbers. Fix PDF Breaks, Extract Links &amp; Emails, Pretty JSON, and Plain &amp; Trim reshape the current clipboard.</p>
       </article>
       <article>
         <h2>Shelf</h2>
         <p>Drop files, links, or text onto the shelf, stash the clipboard, or add files from a picker. Pin items you want to keep. The menu bar sparkles icon shows a live count while the shelf has items.</p>
+      </article>
+      <article>
+        <h2>Focus Pulse</h2>
+        <p>Run 15, 25, or 45 minute sprints, or set a custom duration. Park a distraction in the capture box and review it when the timer ends.</p>
+      </article>
+      <article>
+        <h2>Quick Calc</h2>
+        <p>Evaluate math, percentages, time math, and common unit conversions from the menu bar, then copy the result in one click.</p>
+      </article>
+      <article>
+        <h2>Link Cleaner</h2>
+        <p>Paste or grab a URL, strip tracking parameters, see how many were removed, and copy the clean link.</p>
+      </article>
+      <article>
+        <h2>Color Dropper</h2>
+        <p>Sample any pixel, copy HEX, RGB, HSL, or SwiftUI values, keep a recent swatch history, and check WCAG contrast.</p>
+      </article>
+      <article>
+        <h2>Meeting Clock</h2>
+        <p>Scrub one time-offset slider to compare city clocks and business hours, then copy the formatted meeting times.</p>
+      </article>
+      <article>
+        <h2>Scratchpad</h2>
+        <p>Jot a quick note with word and character counts, bullet formatting, Copy All, and an optional auto-clear timer.</p>
+      </article>
+      <article>
+        <h2>Password Forge</h2>
+        <p>Generate offline passphrases, strong passwords, or hex API tokens, with a strength bar and 1-click Copy.</p>
+      </article>
+      <article>
+        <h2>Text Diff</h2>
+        <p>Paste an original and a changed version to see a word-level diff with added and removed counts.</p>
+      </article>
+      <article>
+        <h2>Awake &amp; Pulse</h2>
+        <p>Keep the Mac awake for a timed preset or indefinitely, and glance at battery, memory, and local IP.</p>
       </article>
     </section>
 
@@ -172,7 +230,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>MyPocketBar · Copyright © 2026 Adam Bawaneh</p>
+    <p>MyPocketBar v2.0.0 · Copyright © 2026 Adam Bawaneh</p>
     <p>
       <a href="https://github.com/mypocketbar/mypocketbar">Source</a>
       ·

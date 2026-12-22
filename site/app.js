@@ -4,8 +4,27 @@
     "mc_cid", "mc_eid", "yclid", "_hsenc", "_hsmi", "ref_src", "spm", "twclid", "ttclid", "mkt_tok", "s_cid"
   ]);
 
+  const TOOLS = [
+    { id: "clipboard", tab: "Clipboard", name: "Clipboard", summary: "Live clipboard history with instant copy and pin." },
+    { id: "morph", tab: "Morph", name: "Morph", summary: "Smart text and data transformer for the current clip." },
+    { id: "shelf", tab: "Shelf", name: "Shelf", summary: "Temporary drag-and-drop dock for files and snippets." },
+    { id: "focusPulse", tab: "Focus", name: "Focus Pulse", summary: "Focus sprints with a park-a-distraction capture box." },
+    { id: "quickCalc", tab: "Calc", name: "Quick Calc", summary: "Math, percentages, time math, and unit conversions." },
+    { id: "linkCleaner", tab: "Links", name: "Link Cleaner", summary: "Strip tracking junk from URLs and copy a clean link." },
+    { id: "colorDropper", tab: "Color", name: "Color Dropper", summary: "Sample any pixel and check WCAG contrast." },
+    { id: "meetingClock", tab: "Clock", name: "Meeting Clock", summary: "Scrub one slider to compare city meeting times." },
+    { id: "scratchpad", tab: "Notes", name: "Scratchpad", summary: "Quick notes with optional auto-clear and counts." },
+    { id: "passwordForge", tab: "Keys", name: "Password Forge", summary: "Offline passphrases, passwords, and API tokens." },
+    { id: "textDiff", tab: "Diff", name: "Text Diff", summary: "Word-level comparison of original and changed text." },
+    { id: "awakePulse", tab: "Awake", name: "Awake & Pulse", summary: "Keep the Mac awake and glance at system pulse." }
+  ];
+
   const state = {
     tab: "clipboard",
+    slot: 0,
+    slots: ["clipboard", "morph", "shelf"],
+    settings: false,
+    editingSlot: 0,
     query: "",
     copiedClip: null,
     copiedShelf: null,
@@ -17,14 +36,14 @@
     morphCopied: false,
     clips: [
       { id: "c1", text: "https://example.com/article?utm_source=newsletter&utm_medium=email&id=42", pinned: true },
-      { id: "c2", text: "Meeting notes: ship MyPocketBar 1.1 after the menu bar preview is signed off.", pinned: false },
-      { id: "c3", text: '{"app":"MyPocketBar","tabs":["Clipboard","Morph","Shelf"]}', pinned: false },
+      { id: "c2", text: "Meeting notes: ship MyPocketBar 2.0.0 after Settings and the 12 tools are signed off.", pinned: false },
+      { id: "c3", text: '{"app":"MyPocketBar","version":"2.0.0","tabs":["Clipboard","Morph","Shelf"]}', pinned: false },
       { id: "c4", text: "Contact hello@example.com or visit https://mypocketbar.app/docs", pinned: false }
     ],
     shelf: [
       { id: "s1", kind: "file", title: "MyPocketBar-notes.pdf", subtitle: "~/Documents", pinned: true },
       { id: "s2", kind: "url", title: "github.com", subtitle: "https://github.com/mypocketbar/mypocketbar", pinned: false },
-      { id: "s3", kind: "text", title: "Release checklist", subtitle: "86 chars", value: "Release checklist: tag v1.0.0, notarize later, publish the download page.", pinned: false }
+      { id: "s3", kind: "text", title: "Release checklist", subtitle: "86 chars", value: "Release checklist: tag v2.0.0, notarize later, publish the download page.", pinned: false }
     ]
   };
 
@@ -409,17 +428,106 @@
     });
   }
 
-  function setTab(tab) {
-    state.tab = tab;
-    ["clipboard", "morph", "shelf"].forEach((name) => {
-      const btn = $(`tab-${name}`);
-      const panel = $(`panel-${name}`);
-      const active = name === tab;
+  function toolById(id) {
+    return TOOLS.find((tool) => tool.id === id) || TOOLS[0];
+  }
+
+  function renderTabs() {
+    state.slots.forEach((id, index) => {
+      const btn = $(`tab-${index}`);
+      btn.textContent = toolById(id).tab;
+      const active = !state.settings && state.slot === index;
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-selected", active ? "true" : "false");
-      panel.hidden = !active;
     });
-    if (tab === "morph") renderMorph();
+  }
+
+  function hideAllPanels() {
+    ["clipboard", "morph", "shelf", "generic", "settings"].forEach((name) => {
+      $(`panel-${name}`).hidden = true;
+    });
+  }
+
+  function renderGeneric(tool) {
+    $("generic-tool").innerHTML = `<h3>${tool.name}</h3><p>${tool.summary}</p><div class="card">This tool is available in the macOS app. Use Settings to place it on Tab 1, Tab 2, or Tab 3.</div>`;
+  }
+
+  function renderSettings() {
+    const row = $("slot-row");
+    row.innerHTML = "";
+    state.slots.forEach((id, index) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `slot-btn${state.editingSlot === index ? " active" : ""}`;
+      btn.innerHTML = `<div>Tab ${index + 1}</div><strong>${toolById(id).tab}</strong>`;
+      btn.addEventListener("click", () => {
+        state.editingSlot = index;
+        renderSettings();
+      });
+      row.appendChild(btn);
+    });
+    const list = $("tool-pick-list");
+    list.innerHTML = "";
+    TOOLS.forEach((tool) => {
+      const assigned = state.slots.indexOf(tool.id);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `tool-pick${state.slots[state.editingSlot] === tool.id ? " current" : ""}`;
+      btn.innerHTML = `<strong>${tool.name}${assigned >= 0 ? ` · Tab ${assigned + 1}` : ""}</strong><span>${tool.summary}</span>`;
+      btn.addEventListener("click", () => assignTool(tool.id, state.editingSlot));
+      list.appendChild(btn);
+    });
+  }
+
+  function assignTool(id, slot) {
+    if (state.slots[slot] === id) return;
+    const other = state.slots.indexOf(id);
+    if (other >= 0) {
+      const current = state.slots[slot];
+      state.slots[slot] = id;
+      state.slots[other] = current;
+    } else {
+      state.slots[slot] = id;
+    }
+    renderTabs();
+    renderSettings();
+  }
+
+  function setSettings(open) {
+    state.settings = open;
+    $("tab-bar").hidden = open;
+    $("settings-head").hidden = !open;
+    if (open) {
+      hideAllPanels();
+      $("panel-settings").hidden = false;
+      renderSettings();
+    } else {
+      setSlot(state.slot);
+    }
+    renderTabs();
+  }
+
+  function setSlot(slot) {
+    state.slot = slot;
+    state.settings = false;
+    $("tab-bar").hidden = false;
+    $("settings-head").hidden = true;
+    const id = state.slots[slot];
+    state.tab = id;
+    hideAllPanels();
+    if (id === "clipboard" || id === "morph" || id === "shelf") {
+      $(`panel-${id}`).hidden = false;
+    } else {
+      $("panel-generic").hidden = false;
+      renderGeneric(toolById(id));
+    }
+    renderTabs();
+    if (id === "morph") renderMorph();
+  }
+
+  function setTab(tab) {
+    const slot = state.slots.indexOf(tab);
+    setSlot(slot >= 0 ? slot : 0);
   }
 
   function addShelfItem(item) {
@@ -438,7 +546,7 @@
   }
 
   document.querySelectorAll(".seg").forEach((btn) => {
-    btn.addEventListener("click", () => setTab(btn.dataset.tab));
+    btn.addEventListener("click", () => setSlot(Number(btn.dataset.slot)));
   });
 
   $("clip-search").addEventListener("input", (e) => {
@@ -536,9 +644,19 @@
     menubar.setAttribute("aria-expanded", "false");
   });
 
+  $("settings-btn").addEventListener("click", () => setSettings(!state.settings));
+  $("settings-done").addEventListener("click", () => setSettings(false));
+  $("reset-slots").addEventListener("click", () => {
+    state.slots = ["clipboard", "morph", "shelf"];
+    state.editingSlot = 0;
+    renderTabs();
+    renderSettings();
+  });
+
   tickClock();
   setInterval(tickClock, 30000);
   renderClipboard();
   renderMorph();
   renderShelf();
+  setSlot(0);
 })();

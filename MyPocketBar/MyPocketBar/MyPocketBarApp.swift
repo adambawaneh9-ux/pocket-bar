@@ -1,15 +1,40 @@
 import SwiftUI
+import AppKit
+
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    static weak var awake: AwakePulseManager?
+
+    func applicationWillTerminate(_ notification: Notification) {
+        AppDelegate.awake?.disable()
+    }
+}
 
 @main
 struct MyPocketBarApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var clipboard = ClipboardManager()
     @StateObject private var shelf = ShelfManager()
+    @StateObject private var slots = ToolSlotsStore()
+    @StateObject private var focus = FocusPulseManager()
+    @StateObject private var calc = QuickCalcStore()
+    @StateObject private var dropper = ColorDropperManager()
+    @StateObject private var clock = MeetingClockStore()
+    @StateObject private var pad = ScratchpadManager()
+    @StateObject private var awake = AwakePulseManager()
 
     var body: some Scene {
         MenuBarExtra {
             ContentView()
+                .onAppear { AppDelegate.awake = awake }
                 .environmentObject(clipboard)
                 .environmentObject(shelf)
+                .environmentObject(slots)
+                .environmentObject(focus)
+                .environmentObject(calc)
+                .environmentObject(dropper)
+                .environmentObject(clock)
+                .environmentObject(pad)
+                .environmentObject(awake)
         } label: {
             HStack(spacing: 3) {
                 Image(systemName: "sparkles")
