@@ -132,6 +132,10 @@ final class ClerkAuthClient {
         )
     }
 
+    func deleteAccount() async throws {
+        _ = try await request(path: "/v1/me", method: "DELETE")
+    }
+
     private func startSignIn(email: String) async throws -> PendingEmailAuth {
         let data: Data
         do {
