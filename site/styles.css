@@ -761,10 +761,87 @@ a:hover { text-decoration: underline; }
   gap: 12px;
 }
 
+.legal-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+}
+
+.legal-kicker {
+  margin: 0 0 8px;
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.legal-page h1 {
+  margin: 0 0 8px;
+  font-size: 40px;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.legal-updated {
+  margin: 0 0 18px;
+  color: var(--secondary);
+  font-size: 13px;
+}
+
+.lede-legal {
+  margin: 0 0 28px;
+  color: var(--secondary);
+  font-size: 19px;
+}
+
+.legal-page section {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 14px;
+}
+
+.legal-page h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.legal-page p,
+.legal-page li {
+  color: var(--secondary);
+}
+
+.legal-page p {
+  margin: 0 0 10px;
+}
+
+.legal-page p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-page ul {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+
+.legal-page li + li {
+  margin-top: 4px;
+}
+
+.legal-page a,
+.break-url {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 @media (max-width: 820px) {
   .features { grid-template-columns: 1fr; }
   .hero h1 { font-size: 36px; }
+  .legal-page h1 { font-size: 32px; }
   .lede { font-size: 18px; }
+  .lede-legal { font-size: 17px; }
   .desktop { min-height: 500px; }
   .mac-stage { overflow-x: auto; }
   .popover {

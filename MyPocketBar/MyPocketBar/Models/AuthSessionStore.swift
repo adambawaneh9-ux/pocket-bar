@@ -126,6 +126,18 @@ final class AuthSessionStore: ObservableObject {
         errorMessage = nil
     }
 
+    func deleteAccount() async throws {
+        isBusy = true
+        defer { isBusy = false }
+        try await client.deleteAccount()
+        refreshTask?.cancel()
+        refreshTask = nil
+        pendingAuth = nil
+        KeychainStore.clearSession()
+        client.setClientToken(nil)
+        session = nil
+    }
+
     private func persist(_ session: AuthSession) throws {
         try KeychainStore.save(session.clientToken, account: KeychainStore.clientTokenAccount)
         try KeychainStore.save(session.sessionId, account: KeychainStore.sessionIdAccount)
