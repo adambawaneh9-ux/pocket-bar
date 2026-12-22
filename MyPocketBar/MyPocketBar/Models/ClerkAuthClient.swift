@@ -160,11 +160,11 @@ final class ClerkAuthClient {
         var emailAddressId = Self.emailAddressID(from: signIn)
         let verificationStatus = signIn.firstFactorVerification?.status
         if signIn.status == "needs_first_factor", verificationStatus != "unverified" {
-            guard let emailAddressId, !emailAddressId.isEmpty else {
+            guard let initialEmailAddressId = emailAddressId, !initialEmailAddressId.isEmpty else {
                 throw AuthClientError.server("Email code sign-in is not available for this account.")
             }
-            let prepared = try await prepareFirstFactor(signInId: signIn.id, emailAddressId: emailAddressId)
-            emailAddressId = Self.emailAddressID(from: prepared) ?? emailAddressId
+            let prepared = try await prepareFirstFactor(signInId: signIn.id, emailAddressId: initialEmailAddressId)
+            emailAddressId = Self.emailAddressID(from: prepared) ?? initialEmailAddressId
         }
 
         return PendingEmailAuth(
