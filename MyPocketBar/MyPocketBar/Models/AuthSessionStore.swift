@@ -8,7 +8,8 @@ final class AuthSessionStore: ObservableObject {
     @Published var isBusy = false
     @Published var errorMessage: String?
 
-    private let client = SupabaseAuthClient.shared
+    private let client = ClerkAuthClient.shared
+    private var pendingAuth: PendingEmailAuth?
     private var refreshTask: Task<Void, Never>?
 
     var isSignedIn: Bool { session != nil }
@@ -23,43 +24,50 @@ final class AuthSessionStore: ObservableObject {
         defer { isRestoring = false }
 
         guard
-            let access = KeychainStore.read(account: KeychainStore.accessTokenAccount),
-            let refresh = KeychainStore.read(account: KeychainStore.refreshTokenAccount),
-            !access.isEmpty,
-            !refresh.isEmpty
+            let token = KeychainStore.read(account: KeychainStore.clientTokenAccount),
+            !token.isEmpty
         else {
             session = nil
             return
         }
 
         let email = KeychainStore.read(account: KeychainStore.emailAccount) ?? ""
-        let expiresAt = KeychainStore.read(account: KeychainStore.expiresAtAccount)
-            .flatMap(TimeInterval.init)
-            .map(Date.init(timeIntervalSince1970:))
-            ?? SupabaseAuthClient.expiry(fromJWT: access)
+        let sessionId = KeychainStore.read(account: KeychainStore.sessionIdAccount) ?? ""
+        client.setClientToken(token)
 
-        var restored = AuthSession(
-            accessToken: access,
-            refreshToken: refresh,
-            email: email,
-            expiresAt: expiresAt
+        let cached = AuthSession(
+            clientToken: token,
+            sessionId: sessionId,
+            email: email
         )
 
         do {
-            restored = try await validatedSession(restored)
-            try persist(restored)
-            session = restored
-            scheduleRefresh()
-        } catch let error as AuthClientError {
-            if case .network = error {
+            if let restored = try await client.fetchActiveSession(fallbackEmail: email) {
+                try persist(restored)
                 session = restored
+                scheduleRefresh()
+            } else {
+                KeychainStore.clearSession()
+                client.setClientToken(nil)
+                session = nil
+            }
+        } catch let error as AuthClientError {
+            if case .network = error, !cached.email.isEmpty, !cached.clientToken.isEmpty {
+                session = cached
                 scheduleRefresh()
                 return
             }
             KeychainStore.clearSession()
+            client.setClientToken(nil)
             session = nil
         } catch {
+            if !cached.email.isEmpty, !cached.clientToken.isEmpty {
+                session = cached
+                scheduleRefresh()
+                return
+            }
             KeychainStore.clearSession()
+            client.setClientToken(nil)
             session = nil
         }
     }
@@ -72,7 +80,13 @@ final class AuthSessionStore: ObservableObject {
         isBusy = true
         errorMessage = nil
         defer { isBusy = false }
-        try await client.sendEmailOTP(email: trimmed)
+
+        if let pending = pendingAuth, pending.email == trimmed {
+            pendingAuth = try await client.resendEmailCode(pending)
+        } else {
+            pendingAuth = try await client.startEmailAuth(email: trimmed)
+        }
+        try persistClientToken()
     }
 
     func verifyEmailCode(email: String, code: String) async throws {
@@ -81,15 +95,19 @@ final class AuthSessionStore: ObservableObject {
         guard trimmedCode.count == 6, trimmedCode.allSatisfy(\.isNumber) else {
             throw AuthClientError.invalidCode
         }
+        guard let pending = pendingAuth, pending.email == trimmedEmail else {
+            throw AuthClientError.server("Request a new code and try again.")
+        }
         isBusy = true
         errorMessage = nil
         defer { isBusy = false }
-        var next = try await client.verifyEmailOTP(email: trimmedEmail, token: trimmedCode)
+        var next = try await client.verifyEmailCode(pending, code: trimmedCode, fallbackEmail: trimmedEmail)
         if next.email.isEmpty {
             next.email = trimmedEmail
         }
         try persist(next)
         session = next
+        pendingAuth = nil
         scheduleRefresh()
     }
 
@@ -98,78 +116,54 @@ final class AuthSessionStore: ObservableObject {
         defer { isBusy = false }
         refreshTask?.cancel()
         refreshTask = nil
-        if let token = session?.accessToken {
-            await client.logout(accessToken: token)
+        if let sessionId = session?.sessionId {
+            await client.signOut(sessionId: sessionId)
         }
+        pendingAuth = nil
         KeychainStore.clearSession()
+        client.setClientToken(nil)
         session = nil
         errorMessage = nil
     }
 
-    private func validatedSession(_ current: AuthSession) async throws -> AuthSession {
-        if needsRefresh(current) {
-            return try await refresh(current)
-        }
-        do {
-            let user = try await client.fetchUser(accessToken: current.accessToken)
-            var next = current
-            if let email = user.email, !email.isEmpty {
-                next.email = email
-            }
-            return next
-        } catch {
-            return try await refresh(current)
-        }
-    }
-
-    private func refresh(_ current: AuthSession) async throws -> AuthSession {
-        var next = try await client.refreshSession(
-            refreshToken: current.refreshToken,
-            fallbackEmail: current.email
-        )
-        if next.email.isEmpty {
-            next.email = current.email
-        }
-        return next
-    }
-
-    private func needsRefresh(_ current: AuthSession) -> Bool {
-        guard let expiresAt = current.expiresAt else { return false }
-        return expiresAt.timeIntervalSinceNow < 120
-    }
-
     private func persist(_ session: AuthSession) throws {
-        try KeychainStore.save(session.accessToken, account: KeychainStore.accessTokenAccount)
-        try KeychainStore.save(session.refreshToken, account: KeychainStore.refreshTokenAccount)
+        try KeychainStore.save(session.clientToken, account: KeychainStore.clientTokenAccount)
+        try KeychainStore.save(session.sessionId, account: KeychainStore.sessionIdAccount)
         try KeychainStore.save(session.email, account: KeychainStore.emailAccount)
-        if let expiresAt = session.expiresAt {
-            try KeychainStore.save(String(expiresAt.timeIntervalSince1970), account: KeychainStore.expiresAtAccount)
-        } else {
-            KeychainStore.delete(account: KeychainStore.expiresAtAccount)
-        }
+        KeychainStore.deleteLegacySessionItems()
+    }
+
+    private func persistClientToken() throws {
+        guard let token = client.clientToken, !token.isEmpty else { return }
+        try KeychainStore.save(token, account: KeychainStore.clientTokenAccount)
     }
 
     private func scheduleRefresh() {
         refreshTask?.cancel()
-        guard let expiresAt = session?.expiresAt else { return }
-        let delay = max(expiresAt.timeIntervalSinceNow - 90, 30)
         refreshTask = Task { [weak self] in
-            let nanoseconds = UInt64(delay * 1_000_000_000)
-            try? await Task.sleep(nanoseconds: nanoseconds)
-            guard !Task.isCancelled else { return }
-            await self?.refreshIfNeeded()
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 50_000_000_000)
+                guard !Task.isCancelled else { return }
+                await self?.refreshIfNeeded()
+            }
         }
     }
 
     private func refreshIfNeeded() async {
         guard let current = session else { return }
         do {
-            let next = try await refresh(current)
-            try persist(next)
-            session = next
-            scheduleRefresh()
+            if let next = try await client.fetchActiveSession(fallbackEmail: current.email) {
+                try persist(next)
+                session = next
+            } else {
+                await signOut()
+            }
+        } catch let error as AuthClientError {
+            if case .network = error {
+                return
+            }
         } catch {
-            await signOut()
+            return
         }
     }
 }

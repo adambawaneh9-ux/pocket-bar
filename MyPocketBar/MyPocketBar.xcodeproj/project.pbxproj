@@ -40,7 +40,7 @@
 		DB0000000000000000000050 /* AwakePulseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB000000000000000000004F /* AwakePulseView.swift */; };
 		DB0000000000000000000052 /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000051 /* IOKit.framework */; };
 		DB0000000000000000000055 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000054 /* KeychainStore.swift */; };
-		DB0000000000000000000057 /* SupabaseAuthClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000056 /* SupabaseAuthClient.swift */; };
+		DB0000000000000000000057 /* ClerkAuthClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000056 /* ClerkAuthClient.swift */; };
 		DB0000000000000000000059 /* AuthSessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000058 /* AuthSessionStore.swift */; };
 		DB000000000000000000005D /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB000000000000000000005C /* LoginView.swift */; };
 		DB0000000000000000000061 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000060 /* Security.framework */; };
@@ -82,7 +82,7 @@
 		DB000000000000000000004F /* AwakePulseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwakePulseView.swift; sourceTree = "<group>"; };
 		DB0000000000000000000051 /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
 		DB0000000000000000000054 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
-		DB0000000000000000000056 /* SupabaseAuthClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseAuthClient.swift; sourceTree = "<group>"; };
+		DB0000000000000000000056 /* ClerkAuthClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClerkAuthClient.swift; sourceTree = "<group>"; };
 		DB0000000000000000000058 /* AuthSessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSessionStore.swift; sourceTree = "<group>"; };
 		DB000000000000000000005C /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 		DB0000000000000000000060 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
@@ -140,7 +140,7 @@
 				DB0000000000000000000037 /* DiffEngine.swift */,
 				DB0000000000000000000039 /* AwakePulseManager.swift */,
 				DB0000000000000000000054 /* KeychainStore.swift */,
-				DB0000000000000000000056 /* SupabaseAuthClient.swift */,
+				DB0000000000000000000056 /* ClerkAuthClient.swift */,
 				DB0000000000000000000058 /* AuthSessionStore.swift */,
 			);
 			path = Models;
@@ -286,7 +286,7 @@
 				DB000000000000000000004E /* TextDiffView.swift in Sources */,
 				DB0000000000000000000050 /* AwakePulseView.swift in Sources */,
 				DB0000000000000000000055 /* KeychainStore.swift in Sources */,
-				DB0000000000000000000057 /* SupabaseAuthClient.swift in Sources */,
+				DB0000000000000000000057 /* ClerkAuthClient.swift in Sources */,
 				DB0000000000000000000059 /* AuthSessionStore.swift in Sources */,
 				DB000000000000000000005D /* LoginView.swift in Sources */,
 			);

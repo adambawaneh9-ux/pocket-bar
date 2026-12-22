@@ -20,7 +20,7 @@ The tab bar always shows **3 active tools**. Defaults are Clipboard, Morph, and 
 
 - **Step 1 — Email** — Enter your email and tap **Continue**. MyPocketBar sends a 6-digit verification code.
 - **Step 2 — Code** — Enter the code from your email and tap **Verify & Sign In**. Use **Resend code** or **Change email** if you need to.
-- **Stay signed in** — Access token, refresh token, and email are stored in Keychain. Expired access tokens refresh automatically.
+- **Stay signed in** — The Clerk client token, session ID, and email are stored in Keychain. The session is validated on launch and refreshed automatically.
 - **Sign Out** — Settings shows your email at the top, with a Sign Out button that ends the session and clears Keychain.
 
 ### The 12 tools
